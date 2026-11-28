@@ -299,7 +299,7 @@ var PLAYER_ID = localStorage.getItem("km7_player_id") || null;
 
       var P=[{n:1,price:4000,d:1000,tot:60000},{n:2,price:7000,d:1750,tot:105000}];
       var M=[{lv:1,need:3,r:1000},{lv:2,need:10,r:3000},{lv:3,need:30,r:8000}];
-      var S={bal:4580,ben:0,day:1,own:[0,0],last:[[],[]],friends:3,rw:0,mdone:[],lastPt:0,code:0,hist:[]};
+      var S={bal:0,ben:0,day:1,own:[0,0],last:[[],[]],friends:3,rw:0,mdone:[],lastPt:0,code:0,hist:[]};
      function save(){
   try{ localStorage.setItem('km7_tycoon_save', JSON.stringify(S)); }catch(e){}
   if(!sb) return;
