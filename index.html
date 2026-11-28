@@ -604,30 +604,53 @@ render = function(){
 }; 
 const WAVE_BASE_URL = "https://pay.wave.com/m/M_ci_ladnfju4ARI3/c/ci/";
 
-async function confirmerDepotWave(playerId, amount) {
-    const rawMontant =
-    amount ??
+async function confirmerDepotWave(arg1, arg2) {
+  const resolvedPlayerId =
+    (typeof playerId !== "undefined" && playerId) ||
+    (typeof PLAYER_ID !== "undefined" && PLAYER_ID) ||
+    window.PLAYER_ID ||
+    window.playerId ||
+    (typeof S !== "undefined" && (S?.playerId || S?.player_id || S?.userId || S?.id)) ||
+    localStorage.getItem("km7_player_id") ||
+    localStorage.getItem("player_id") ||
+    localStorage.getItem("playerId") ||
+    (typeof arg1 === "string" && arg1.trim() ? arg1.trim() : null);
+
+  const rawMontant =
+    (typeof arg2 !== "undefined" && arg2 !== null && arg2 !== "" ? arg2 : null) ??
+    (typeof arg1 === "number" || (typeof arg1 === "string" && arg1.trim() !== "" && Number.isFinite(Number(arg1.replace(/\s+/g, "").replace(",", ".")))) ? arg1 : null) ??
     document.getElementById("depAmt")?.value ??
     document.querySelector("#m-dep input, #m-dep select")?.value ??
     "";
 
   const montant = Number(String(rawMontant).replace(/\s+/g, "").replace(",", "."));
 
-  if (!playerId) {
-    alert("Joueur introuvable. Recharge la page.");
+  if (!resolvedPlayerId) {
+    alert("Joueur introuvable. Connecte-toi ou recharge la page.");
     return;
   }
 
-   if (!Number.isFinite(montant) || montant <= 0) {
+  if (!Number.isFinite(montant) || montant <= 0) {
     alert("Entre ou sélectionne un montant valide en FCFA.");
     return;
   }
 
+  const client =
+    (typeof supabaseClient !== "undefined" && supabaseClient) ||
+    (typeof sb !== "undefined" && sb) ||
+    window.supabaseClient ||
+    window.sb;
+
+  if (!client) {
+    alert("Client Supabase introuvable.");
+    return;
+  }
+
   // Enregistre la demande en attente ('pending') dans Supabase
-    const { data: reqData, error } = await supabaseClient
+  const { data: reqData, error } = await client
     .from("payment_requests")
     .insert({
-      player_id: playerId,
+      player_id: resolvedPlayerId,
       req_type: "deposit",
       amount: montant,
       status: "pending"
