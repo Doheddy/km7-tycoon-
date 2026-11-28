@@ -624,10 +624,10 @@ async function confirmerDepotWave(playerId, amount) {
   }
 
   // Enregistre la demande en attente ('pending') dans Supabase
-  const { data: reqData, error } = await supabaseClient
+    const { data: reqData, error } = await supabaseClient
     .from("payment_requests")
     .insert({
-      player_id: PLAYER_ID,
+      player_id: playerId,
       req_type: "deposit",
       amount: montant,
       status: "pending"
