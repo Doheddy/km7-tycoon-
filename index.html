@@ -647,21 +647,19 @@ async function confirmerDepotWave(arg1, arg2) {
   }
 
   // Enregistre la demande en attente ('pending') dans Supabase
-  const { data: reqData, error } = await client
-    .from("payment_requests")
-    .insert({
-      player_id: resolvedPlayerId,
-      req_type: "deposit",
-      amount: montant,
-      status: "pending"
-    })
-    .select("id")
-    .single();
+const { error } = await client
+  .from("payment_requests")
+  .insert([{
+    player_id: resolvedPlayerId,
+    req_type: "deposit",
+    amount: montant,
+    status: "pending"
+  }]);
 
-  if (error || !reqData) {
-    console.error("Erreur insertion payment_requests :", error);
-    alert("Erreur lors de l'enregistrement de la demande.");
-    return;
+if (error) {
+  console.error("Erreur insertion payment_requests :", error);
+  alert("Erreur lors de l'enregistrement de la demande.");
+  return;
   }
 
   // Redirige vers Wave Business avec le montant exact choisi
