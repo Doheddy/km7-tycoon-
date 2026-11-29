@@ -185,64 +185,16 @@
 
     <div class="ov" id="m-dep">
       <div id="depot-wave-box" style="background:#ffffff;color:#111827;border-radius:16px;padding:18px;max-width:420px;width:100%;margin:auto;font-family:system-ui,-apple-system,sans-serif;">
-  <h2 style="margin:0 0 12px 0;font-size:22px;font-weight:700;color:#991b1b;">Dépôt réel</h2>
-
-  <p style="text-align:center;margin:0 0 14px 0;font-size:15px;color:#374151;">
-    Entre ton numéro et le montant
-  </p>
-
-  <input
-    id="depPhone"
-    type="tel"
-    inputmode="tel"
-    placeholder="Numéro ex: 07 07 07 07 07"
-    style="width:100%;box-sizing:border-box;padding:13px 14px;margin-bottom:12px;border:2px solid #111827;border-radius:10px;font-size:16px;color:#111827;background:#ffffff;outline:none;"
-  />
-
-  <input
-    id="depAmt"
-    type="number"
-    inputmode="numeric"
-    min="100"
-    step="1"
-    placeholder="Montant ex: 5000"
-    style="width:100%;box-sizing:border-box;padding:13px 14px;margin-bottom:16px;border:1.5px solid #d1d5db;border-radius:10px;font-size:16px;color:#111827;background:#ffffff;outline:none;"
-  />
-
-  <p style="text-align:center;margin:0 0 10px 0;font-size:15px;color:#374151;">
-    Choisis le réseau :
-  </p>
-
-  <button
-    id="btnReseauWave"
-    type="button"
-    onclick="selectionnerReseauWave()"
-    style="width:100%;padding:13px;border:none;border-radius:10px;background:#0ea5e9;color:#ffffff;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:8px;"
-  >
-    Wave
-  </button>
-
-  <p id="depReseauStatut" style="text-align:center;margin:0 0 14px 0;font-size:14px;font-weight:600;color:#0284c7;">
-    Réseau sélectionné : Wave
-  </p>
-
-  <button
-    id="btnConfirmerDepotWave"
-    type="button"
-    onclick="confirmerDepotWave()"
-    style="width:100%;padding:13px;border:none;border-radius:10px;background:#15803d;color:#ffffff;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:10px;"
-  >
-    Confirmer le dépôt
-  </button>
-
-  <button
-    type="button"
-    onclick="closeM()"
-    style="width:100%;padding:12px;border:1.5px solid #e11d48;border-radius:10px;background:#ffffff;color:#be123c;font-size:16px;font-weight:700;cursor:pointer;"
-  >
-    Fermer
-  </button>
-</div>
+        <h2 style="margin:0 0 12px 0;font-size:22px;font-weight:700;color:#991b1b;">Dépôt réel</h2>
+        <p style="text-align:center;margin:0 0 14px 0;font-size:15px;color:#374151;">Entre ton numéro et le montant</p>
+        <input id="depPhone" type="tel" inputmode="tel" placeholder="Numéro ex: 07 07 07 07 07" style="width:100%;box-sizing:border-box;padding:13px 14px;margin-bottom:12px;border:2px solid #111827;border-radius:10px;font-size:16px;color:#111827;background:#ffffff;outline:none;" />
+        <input id="depAmt" type="number" inputmode="numeric" min="100" step="1" placeholder="Montant ex: 5000" style="width:100%;box-sizing:border-box;padding:13px 14px;margin-bottom:16px;border:1.5px solid #d1d5db;border-radius:10px;font-size:16px;color:#111827;background:#ffffff;outline:none;" />
+        <p style="text-align:center;margin:0 0 10px 0;font-size:15px;color:#374151;">Choisis le réseau :</p>
+        <button id="btnReseauWave" type="button" onclick="selectionnerReseauWave()" style="width:100%;padding:13px;border:none;border-radius:10px;background:#0ea5e9;color:#ffffff;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:8px;">Wave</button>
+        <p id="depReseauStatut" style="text-align:center;margin:0 0 14px 0;font-size:14px;font-weight:600;color:#0284c7;">Réseau sélectionné : Wave</p>
+        <button id="btnConfirmerDepotWave" type="button" onclick="confirmerDepotWave()" style="width:100%;padding:13px;border:none;border-radius:10px;background:#15803d;color:#ffffff;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:10px;">Confirmer le dépôt</button>
+        <button type="button" onclick="closeM()" style="width:100%;padding:12px;border:1.5px solid #e11d48;border-radius:10px;background:#ffffff;color:#be123c;font-size:16px;font-weight:700;cursor:pointer;">Fermer</button>
+      </div>
     </div>
 
     <div class="ov" id="m-code">
@@ -257,50 +209,14 @@
 
     <div class="ov" id="m-ret">
       <div id="retrait-wave-box" style="background:#ffffff;color:#111827;border-radius:16px;padding:18px;max-width:420px;width:100%;margin:auto;font-family:system-ui,-apple-system,sans-serif;">
-  <h2 style="margin:0 0 12px 0;font-size:22px;font-weight:700;color:#991b1b;">Portefeuille</h2>
-
-  <label for="retAmt" style="display:block;margin:0 0 6px 0;font-size:15px;font-weight:600;color:#374151;">
-    Montant du retrait (FCFA)
-  </label>
-  <input
-    id="retAmt"
-    type="number"
-    inputmode="numeric"
-    min="100"
-    step="1"
-    placeholder="Ex: 5000"
-    style="width:100%;box-sizing:border-box;padding:13px 14px;margin-bottom:14px;border:1.5px solid #d1d5db;border-radius:10px;font-size:16px;color:#111827;background:#ffffff;outline:none;"
-  />
-
-  <label for="retPhone" style="display:block;margin:0 0 6px 0;font-size:15px;font-weight:600;color:#374151;">
-    Numéro Wave
-  </label>
-  <input
-    id="retPhone"
-    type="tel"
-    inputmode="tel"
-    value="+225"
-    placeholder="+225 07 07 07 07 07"
-    style="width:100%;box-sizing:border-box;padding:13px 14px;margin-bottom:16px;border:1.5px solid #d1d5db;border-radius:10px;font-size:16px;color:#111827;background:#ffffff;outline:none;"
-  />
-
-  <button
-    id="btnConfirmerRetraitWave"
-    type="button"
-    onclick="confirmerRetraitWave()"
-    style="width:100%;padding:13px;border:none;border-radius:10px;background:linear-gradient(90deg,#be123c,#f43f5e);color:#ffffff;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:10px;"
-  >
-    Retrait réel
-  </button>
-
-  <button
-    type="button"
-    onclick="closeM()"
-    style="width:100%;padding:12px;border:1.5px solid #e11d48;border-radius:10px;background:#ffffff;color:#be123c;font-size:16px;font-weight:700;cursor:pointer;"
-  >
-    Fermer
-  </button>
-</div>
+        <h2 style="margin:0 0 12px 0;font-size:22px;font-weight:700;color:#991b1b;">Portefeuille</h2>
+        <label for="retAmt" style="display:block;margin:0 0 6px 0;font-size:15px;font-weight:600;color:#374151;">Montant du retrait (FCFA)</label>
+        <input id="retAmt" type="number" inputmode="numeric" min="100" step="1" placeholder="Ex: 5000" style="width:100%;box-sizing:border-box;padding:13px 14px;margin-bottom:14px;border:1.5px solid #d1d5db;border-radius:10px;font-size:16px;color:#111827;background:#ffffff;outline:none;" />
+        <label for="retPhone" style="display:block;margin:0 0 6px 0;font-size:15px;font-weight:600;color:#374151;">Numéro Wave</label>
+        <input id="retPhone" type="tel" inputmode="tel" value="+225" placeholder="+225 07 07 07 07 07" style="width:100%;box-sizing:border-box;padding:13px 14px;margin-bottom:16px;border:1.5px solid #d1d5db;border-radius:10px;font-size:16px;color:#111827;background:#ffffff;outline:none;" />
+        <button id="btnConfirmerRetraitWave" type="button" onclick="confirmerRetraitWave()" style="width:100%;padding:13px;border:none;border-radius:10px;background:linear-gradient(90deg,#be123c,#f43f5e);color:#ffffff;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:10px;">Retrait réel</button>
+        <button type="button" onclick="closeM()" style="width:100%;padding:12px;border:1.5px solid #e11d48;border-radius:10px;background:#ffffff;color:#be123c;font-size:16px;font-weight:700;cursor:pointer;">Fermer</button>
+      </div>
     </div>
 
     <div class="ov" id="m-msg">
@@ -365,7 +281,7 @@
         return base;
       }
 
-      function save() {
+      function syncToSupabase(customPayload) {
         S.own = normalizeOwn(S.own);
         S.last = normalizeLast(S.last);
         S.hist = Array.isArray(S.hist) ? S.hist : [];
@@ -374,9 +290,9 @@
           localStorage.setItem("km7_tycoon_save", JSON.stringify(S));
         } catch (e) {}
 
-        if (!sb) return;
+        if (!sb || !PLAYER_ID) return Promise.resolve(null);
 
-        var payload = {
+        var payload = Object.assign({
           pseudo: S.pseudo || "Joueur",
           bal: Number(S.bal) || 0,
           ben: Number(S.ben) || 0,
@@ -384,24 +300,15 @@
           own: S.own,
           hist: S.hist,
           updated_at: new Date().toISOString()
-        };
+        }, customPayload || {});
 
-        if (PLAYER_ID) {
-          sb.from("players").update(payload).eq("id", PLAYER_ID).then(function(res) {
-            if (res.error) console.error("Erreur update Supabase:", res.error);
-          });
-        } else {
-          sb.from("players").insert(payload).select("id").single().then(function(res) {
-            if (!res.error && res.data && res.data.id) {
-              PLAYER_ID = res.data.id;
-              try {
-                localStorage.setItem("km7_player_id", PLAYER_ID);
-              } catch (e) {}
-            } else if (res.error) {
-              console.error("Erreur insert Supabase:", res.error);
-            }
-          });
-        }
+        return sb.from("players").update(payload).eq("id", PLAYER_ID).select().maybeSingle().then(function(res) {
+          if (res.error) {
+            console.error("Erreur update Supabase:", res.error);
+            throw res.error;
+          }
+          return res.data;
+        });
       }
 
       function applyPlayerRow(row) {
@@ -413,12 +320,15 @@
           } catch (e) {}
         }
         S.pseudo = row.pseudo || S.pseudo || "Joueur";
-        if (typeof row.bal !== "undefined") S.bal = Number(row.bal) || 0;
-        if (typeof row.ben !== "undefined") S.ben = Number(row.ben) || 0;
-        if (typeof row.day !== "undefined") S.day = Number(row.day) || 1;
-        if (Array.isArray(row.own) && row.own.length > 0) S.own = normalizeOwn(row.own);
+        if (typeof row.bal !== "undefined" && row.bal !== null) S.bal = Number(row.bal) || 0;
+        if (typeof row.ben !== "undefined" && row.ben !== null) S.ben = Number(row.ben) || 0;
+        if (typeof row.day !== "undefined" && row.day !== null) S.day = Number(row.day) || 1;
+        if (Array.isArray(row.own)) S.own = normalizeOwn(row.own);
         if (Array.isArray(row.hist)) S.hist = row.hist;
-        if (typeof render === "function") render();
+        try {
+          localStorage.setItem("km7_tycoon_save", JSON.stringify(S));
+        } catch (e) {}
+        if (typeof render === "function") render(false);
       }
 
       async function refreshPlayerFromServer() {
@@ -550,7 +460,7 @@
       })();
 
       function $(i) { return document.getElementById(i); }
-      function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+      function fmt(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
       function log(t) {
         if (!Array.isArray(S.hist)) S.hist = [];
         S.hist.unshift("Jour " + S.day + " · " + t);
@@ -591,7 +501,7 @@
         histEl.parentNode.insertBefore(box, histEl);
       }
 
-      function render() {
+      function render(shouldSync) {
         S.own = normalizeOwn(S.own);
         S.last = normalizeLast(S.last);
 
@@ -604,6 +514,7 @@
         ["fr", "fr2", "fr3"].forEach(function(i) { $(i).textContent = S.friends; });
 
         $("prods").innerHTML = P.map(function(p, i) {
+          var canBuy = S.own[i] < 4 && (Number(S.bal) || 0) >= p.price;
           return '<div class="card prod" style="box-shadow:none;border:1px solid #f3c2cf">' +
             '<b>Pack #' + p.n + '</b>' +
             (i === 0 ? car() : '') +
@@ -611,7 +522,9 @@
             '<div class="row"><span>Récompense quotidienne</span><b>' + fmt(p.d) + ' FCFA' + (i === 0 ? ' pendant 60 jours en jeu' : '') + '</b></div>' +
             '<div class="row"><span>Total</span><b>' + fmt(p.tot) + ' FCFA</b></div>' +
             '<div class="row"><span>Possédé</span><span class="cnt">' + S.own[i] + '/4</span></div>' +
-            '<button class="b" style="width:100%" onclick="buy(' + i + ')"' + (S.own[i] >= 4 ? ' disabled' : '') + '>ACHETER avec FCFA</button>' +
+            '<button class="b" style="width:100%" onclick="buy(' + i + ')"' + (S.own[i] >= 4 ? ' disabled' : '') + '>' +
+            (S.own[i] >= 4 ? 'Limite atteinte' : canBuy ? 'ACHETER avec FCFA' : 'Solde insuffisant (' + fmt(p.price) + ' FCFA)') +
+            '</button>' +
           '</div>';
         }).join("");
 
@@ -648,7 +561,13 @@
         if (pEl) pEl.textContent = S.pseudo || "Joueur";
 
         cleanRealLabels();
-        save();
+        if (shouldSync !== false) {
+          syncToSupabase().catch(function() {});
+        } else {
+          try {
+            localStorage.setItem("km7_tycoon_save", JSON.stringify(S));
+          } catch (e) {}
+        }
       }
 
       function openM(i) { closeM(); $(i).classList.add("on"); }
@@ -676,17 +595,54 @@
       async function buy(i) {
         var p = P[i];
         if (!p) return;
-        if ((S.own[i] || 0) >= 4) { msg("Achat", "Limite de 4 packs atteinte"); return; }
-        if (S.bal < p.price) { msg("Solde insuffisant", "Recharge ton solde FCFA pour acheter ce pack."); return; }
+        S.own = normalizeOwn(S.own);
+        S.last = normalizeLast(S.last);
+
+        if ((S.own[i] || 0) >= 4) {
+          msg("Achat", "Limite de 4 packs atteinte.");
+          return;
+        }
+
+        if (!sb || !PLAYER_ID) {
+          msg("Connexion requise", "Connectez-vous pour acheter un pack.");
+          return;
+        }
+
         try {
-          await acheterPackServeur(p.name || ("Pack #" + (i + 1)), p.price, p.d || 0);
-          S.own[i] = (S.own[i] || 0) + 1;
-          if (!S.last[i]) S.last[i] = [];
+          var fresh = await sb.from("players").select("bal, own, hist").eq("id", PLAYER_ID).maybeSingle();
+          if (fresh.error || !fresh.data) {
+            throw new Error(fresh.error ? fresh.error.message : "Impossible de lire le solde joueur.");
+          }
+
+          var soldeReel = Number(fresh.data.bal) || 0;
+          if (soldeReel < p.price) {
+            S.bal = soldeReel;
+            render(false);
+            msg("Solde insuffisant", "Votre solde est de " + fmt(soldeReel) + " FCFA (prix du pack : " + fmt(p.price) + " FCFA).");
+            return;
+          }
+
+          var nouveauSolde = soldeReel - p.price;
+          var nextOwn = normalizeOwn(fresh.data.own || S.own);
+          nextOwn[i] = (nextOwn[i] || 0) + 1;
+
+          if (!Array.isArray(S.last[i])) S.last[i] = [];
           S.last[i].push({ left: 60, c: 0 });
-          log("Achat " + (p.name || ("Pack #" + (i + 1))) + " (-" + fmt(p.price) + " FCFA)");
-          render();
+
+          S.bal = nouveauSolde;
+          S.own = nextOwn;
+          log("Achat Pack #" + p.n + " (−" + fmt(p.price) + " FCFA)");
+
+          await syncToSupabase({
+            bal: nouveauSolde,
+            own: nextOwn,
+            hist: S.hist
+          });
+
+          render(false);
+          msg("Achat réussi", "Pack #" + p.n + " acheté ! Nouveau solde : " + fmt(nouveauSolde) + " FCFA.");
         } catch (e) {
-          msg("Achat", e.message || "Impossible de valider l'achat sur le serveur");
+          msg("Erreur d'achat", e.message || "Impossible de valider l'achat sur Supabase.");
         }
       }
 
@@ -695,21 +651,21 @@
         if (!o || o.c === S.day || o.left <= 0) return;
         o.c = S.day;
         o.left--;
-        S.bal += P[i].d;
-        S.ben += P[i].d;
-        log("Collecte Pack #" + P[i].n + " (+" + fmt(P[i].d) + ")");
-        render();
+        S.bal = (Number(S.bal) || 0) + P[i].d;
+        S.ben = (Number(S.ben) || 0) + P[i].d;
+        log("Collecte Pack #" + P[i].n + " (+" + fmt(P[i].d) + " FCFA)");
+        render(true);
       }
 
-      function nextDay() { S.day++; render(); }
+      function nextDay() { S.day++; render(true); }
 
       function pointage() {
         if (S.lastPt === S.day) { msg("Pointage", "Déjà pointé aujourd’hui en jeu. Revenez au jour suivant !"); return; }
         S.lastPt = S.day;
-        S.bal += 2000;
-        S.ben += 2000;
-        log("Pointage (+2 000)");
-        render();
+        S.bal = (Number(S.bal) || 0) + 2000;
+        S.ben = (Number(S.ben) || 0) + 2000;
+        log("Pointage (+2 000 FCFA)");
+        render(true);
         msg("Pointage réussi", "+2 000 FCFA");
       }
 
@@ -717,9 +673,9 @@
         var c = $("codeIn").value.trim().toUpperCase();
         if (c === "KM7GIFT" && !S.code) {
           S.code = 1;
-          S.bal += 500;
-          log("Code cadeau (+500)");
-          render();
+          S.bal = (Number(S.bal) || 0) + 500;
+          log("Code cadeau (+500 FCFA)");
+          render(true);
           msg("Code Cadeau", "+500 FCFA !");
         } else {
           msg("Code Cadeau", c === "KM7GIFT" ? "Code déjà utilisé." : "Code invalide.");
@@ -727,25 +683,16 @@
         $("codeIn").value = "";
       }
 
-      function withdraw() {
-        var a = +$("retAmt").value;
-        if (S.bal < a) { msg("Solde insuffisant", "Votre solde est de " + fmt(S.bal) + " FCFA."); return; }
-        S.bal -= a;
-        log("Retrait (−" + fmt(a) + ")");
-        render();
-        msg("Retrait réussi", "réel. Nouveau solde : " + fmt(S.bal) + " FCFA.");
-      }
-
-      function invite() { S.friends++; log("Ami invité"); render(); }
+      function invite() { S.friends++; log("Ami invité"); render(true); }
 
       function claim(l) {
         var m = M[l - 1];
         if (!m || S.friends < m.need || S.mdone.indexOf(l) > -1) return;
         S.mdone.push(l);
-        S.bal += m.r;
-        S.rw += m.r;
-        log("Mission Lv" + l + " (+" + fmt(m.r) + ")");
-        render();
+        S.bal = (Number(S.bal) || 0) + m.r;
+        S.rw = (Number(S.rw) || 0) + m.r;
+        log("Mission Lv" + l + " (+" + fmt(m.r) + " FCFA)");
+        render(true);
         msg("Mission Lv" + l, "+" + fmt(m.r) + " FCFA");
       }
 
@@ -765,41 +712,9 @@
       }
 
       load();
-      render();
+      render(false);
       notif();
       setInterval(notif, 5000);
-
-      async function acheterPackServeur(packName, price, dailyReward) {
-        var client = (typeof window !== "undefined" && window.sb) || (typeof sb !== "undefined" ? sb : null);
-        if (!client || typeof client.rpc !== "function") {
-          throw new Error("Client Supabase non initialise");
-        }
-
-        var pid =
-          (typeof PLAYER_ID !== "undefined" && PLAYER_ID) ||
-          (window.currentPlayer && window.currentPlayer.id) ||
-          (typeof S !== "undefined" && S && (S.playerId || S.userId || S.id)) ||
-          localStorage.getItem("km7_player_id") ||
-          localStorage.getItem("player_id") ||
-          null;
-
-        const { data, error } = await client.rpc("buy_pack", {
-          p_pack_name: String(packName),
-          p_price: Number(price),
-          p_daily_reward: Number(dailyReward || 0),
-          p_player_id: pid
-        });
-
-        if (error) {
-          throw new Error(error.message || "Achat refuse par le serveur");
-        }
-
-        if (typeof refreshPlayerFromServer === "function") {
-          await refreshPlayerFromServer();
-        }
-
-        return data;
-      }
 
       function logoutPlayer() {
         try {
@@ -813,231 +728,194 @@
       }
 
       const WAVE_BASE_URL = "https://pay.wave.com/m/M_ci_Iadnfju4ARI3/c/ci/";
-let reseauDepotChoisi = "Wave";
+      let reseauDepotChoisi = "Wave";
 
-function selectionnerReseauWave() {
-  reseauDepotChoisi = "Wave";
-  const btn = document.getElementById("btnReseauWave");
-  const statut = document.getElementById("depReseauStatut");
-  if (btn) {
-    btn.style.boxShadow = "0 0 0 3px rgba(2, 132, 199, 0.35)";
-  }
-  if (statut) {
-    statut.textContent = "Réseau sélectionné : Wave";
-  }
-}
-
-async function confirmerDepotWave() {
-  const btnConfirmer = document.getElementById("btnConfirmerDepotWave");
-
-  const resolvedPlayerId =
-    (typeof playerId !== "undefined" && playerId) ||
-    (typeof PLAYER_ID !== "undefined" && PLAYER_ID) ||
-    window.PLAYER_ID ||
-    window.playerId ||
-    (typeof S !== "undefined" && (S?.playerId || S?.player_id)) ||
-    localStorage.getItem("km7_player_id") ||
-    localStorage.getItem("km7_pid") ||
-    localStorage.getItem("player_id") ||
-    localStorage.getItem("playerId") ||
-    null;
-
-  if (!resolvedPlayerId) {
-    alert("Joueur introuvable. Connecte-toi ou recharge la page.");
-    return;
-  }
-
-  const rawPhone = String(document.getElementById("depPhone")?.value || "").trim();
-  const rawMontant = String(document.getElementById("depAmt")?.value || "").trim();
-  const montant = Number(rawMontant.replace(/\s+/g, "").replace(",", "."));
-
-  if (!Number.isFinite(montant) || montant < 100) {
-    alert("Entre un montant valide (minimum 100 FCFA).");
-    return;
-  }
-
-  if (reseauDepotChoisi !== "Wave") {
-    selectionnerReseauWave();
-  }
-
-  const client =
-    (typeof sb !== "undefined" && sb) ||
-    window.supabaseClient ||
-    window.sb ||
-    null;
-
-  if (!client) {
-    alert("Client Supabase introuvable.");
-    return;
-  }
-
-  if (btnConfirmer) {
-    btnConfirmer.disabled = true;
-    btnConfirmer.textContent = "Traitement...";
-  }
-
-  try {
-    const payload = {
-      player_id: resolvedPlayerId,
-      req_type: "deposit",
-      amount: montant,
-      status: "pending"
-    };
-
-    const { error } = await client
-      .from("payment_requests")
-      .insert([payload]);
-
-    if (error) {
-      console.error("Erreur insertion payment_requests :", error);
-      alert("Erreur lors de l'enregistrement de la demande : " + (error.message || "réessaie"));
-      if (btnConfirmer) {
-        btnConfirmer.disabled = false;
-        btnConfirmer.textContent = "Confirmer le dépôt";
+      function selectionnerReseauWave() {
+        reseauDepotChoisi = "Wave";
+        const btn = document.getElementById("btnReseauWave");
+        const statut = document.getElementById("depReseauStatut");
+        if (btn) {
+          btn.style.boxShadow = "0 0 0 3px rgba(2, 132, 199, 0.35)";
+        }
+        if (statut) {
+          statut.textContent = "Réseau sélectionné : Wave";
+        }
       }
-      return;
-    }
 
-    if (rawPhone) {
-      try {
-        localStorage.setItem("km7_last_deposit_phone", rawPhone);
-      } catch (e) {}
-    }
+      async function confirmerDepotWave() {
+        const btnConfirmer = document.getElementById("btnConfirmerDepotWave");
+        const resolvedPlayerId = PLAYER_ID || localStorage.getItem("km7_player_id") || null;
 
-    const sep = WAVE_BASE_URL.includes("?") ? "&" : "?";
-    const waveUrl = `${WAVE_BASE_URL}${sep}amount=${encodeURIComponent(montant)}`;
+        if (!resolvedPlayerId) {
+          alert("Joueur introuvable. Connecte-toi ou recharge la page.");
+          return;
+        }
 
-    window.location.href = waveUrl;
-  } catch (err) {
-    console.error("Exception confirmerDepotWave :", err);
-    alert("Une erreur est survenue lors de la confirmation du dépôt.");
-    if (btnConfirmer) {
-      btnConfirmer.disabled = false;
-      btnConfirmer.textContent = "Confirmer le dépôt";
-    }
-  }
-}
-async function confirmerRetraitWave() {
-  const btnRetrait = document.getElementById("btnConfirmerRetraitWave");
+        const rawPhone = String(document.getElementById("depPhone")?.value || "").trim();
+        const rawMontant = String(document.getElementById("depAmt")?.value || "").trim();
+        const montant = Number(rawMontant.replace(/\s+/g, "").replace(",", "."));
 
-  const resolvedPlayerId =
-    (typeof playerId !== "undefined" && playerId) ||
-    (typeof PLAYER_ID !== "undefined" && PLAYER_ID) ||
-    window.PLAYER_ID ||
-    window.playerId ||
-    (typeof S !== "undefined" && (S?.playerId || S?.player_id)) ||
-    localStorage.getItem("km7_player_id") ||
-    localStorage.getItem("km7_pid") ||
-    localStorage.getItem("player_id") ||
-    localStorage.getItem("playerId") ||
-    null;
+        if (!Number.isFinite(montant) || montant < 100) {
+          alert("Entre un montant valide (minimum 100 FCFA).");
+          return;
+        }
 
-  if (!resolvedPlayerId) {
-    alert("Joueur introuvable. Connecte-toi ou recharge la page.");
-    return;
-  }
+        if (reseauDepotChoisi !== "Wave") {
+          selectionnerReseauWave();
+        }
 
-  const rawMontant = String(document.getElementById("retAmt")?.value || "").trim();
-  const montant = Number(rawMontant.replace(/\s+/g, "").replace(",", "."));
-  const rawPhone = String(document.getElementById("retPhone")?.value || "").trim();
-  const cleanPhone = rawPhone.replace(/\s+/g, "");
+        const client = sb || window.supabaseClient || null;
+        if (!client) {
+          alert("Client Supabase introuvable.");
+          return;
+        }
 
-  if (!Number.isFinite(montant) || montant < 100) {
-    alert("Entre un montant de retrait valide (minimum 100 FCFA).");
-    return;
-  }
+        if (btnConfirmer) {
+          btnConfirmer.disabled = true;
+          btnConfirmer.textContent = "Traitement...";
+        }
 
-  if (!cleanPhone || cleanPhone.length < 8) {
-    alert("Entre un numéro valide pour recevoir le retrait.");
-    return;
-  }
-const soldeActuel = Number(
-  window.solde ??
-  window.balance ??
-  (typeof S !== "undefined" && S && (S.solde ?? S.balance)) ??
-  0
-);
+        try {
+          const payload = {
+            player_id: resolvedPlayerId,
+            req_type: "deposit",
+            amount: montant,
+            status: "pending"
+          };
 
-if (!Number.isFinite(soldeActuel) || soldeActuel < montant) {
-  alert("Solde insuffisant pour effectuer ce retrait.");
-  return;
-}
-  const client =
-    (typeof sb !== "undefined" && sb) ||
-    window.supabaseClient ||
-    window.sb ||
-    null;
+          const { error } = await client
+            .from("payment_requests")
+            .insert([payload]);
 
-  if (!client) {
-    alert("Client Supabase introuvable.");
-    return;
-  }
+          if (error) {
+            console.error("Erreur insertion payment_requests :", error);
+            alert("Erreur lors de l'enregistrement de la demande : " + (error.message || "réessaie"));
+            if (btnConfirmer) {
+              btnConfirmer.disabled = false;
+              btnConfirmer.textContent = "Confirmer le dépôt";
+            }
+            return;
+          }
 
-  if (btnRetrait) {
-    btnRetrait.disabled = true;
-    btnRetrait.textContent = "Envoi en cours...";
-  }
+          if (rawPhone) {
+            try {
+              localStorage.setItem("km7_last_deposit_phone", rawPhone);
+            } catch (e) {}
+          }
 
-  try {
-        const payload = {
-      player_id: resolvedPlayerId,
-      req_type: "withdrawal",
-      amount: montant,
-      phone: rawPhone,
-      status: "pending"
-    };
+          const sep = WAVE_BASE_URL.includes("?") ? "&" : "?";
+          const waveUrl = `${WAVE_BASE_URL}${sep}amount=${encodeURIComponent(montant)}`;
 
-    const { error } = await client
-      .from("payment_requests")
-      .insert([payload]);
-
-    if (error) {
-      console.error("Erreur insertion retrait payment_requests :", error);
-      alert("Erreur lors de l'enregistrement du retrait : " + (error.message || "réessaie"));
-      if (btnRetrait) {
-        btnRetrait.disabled = false;
-        btnRetrait.textContent = "Retrait réel";
+          window.location.href = waveUrl;
+        } catch (err) {
+          console.error("Exception confirmerDepotWave :", err);
+          alert("Une erreur est survenue lors de la confirmation du dépôt.");
+          if (btnConfirmer) {
+            btnConfirmer.disabled = false;
+            btnConfirmer.textContent = "Confirmer le dépôt";
+          }
+        }
       }
-      return;
-    }
-const nouveauSolde = soldeActuel - montant;
 
-if (typeof S !== "undefined" && S) {
-  if ("solde" in S) S.solde = nouveauSolde;
-  if ("balance" in S) S.balance = nouveauSolde;
-}
-if ("solde" in window) window.solde = nouveauSolde;
-if ("balance" in window) window.balance = nouveauSolde;
+      async function confirmerRetraitWave() {
+        const btnRetrait = document.getElementById("btnConfirmerRetraitWave");
+        const resolvedPlayerId = PLAYER_ID || localStorage.getItem("km7_player_id") || null;
 
-if (typeof renderUI === "function") {
-  renderUI();
-}
-    try {
-      localStorage.setItem("km7_last_withdrawal_phone", rawPhone);
-      localStorage.setItem("km7_last_withdrawal_amount", String(montant));
-    } catch (e) {}
+        if (!resolvedPlayerId) {
+          alert("Joueur introuvable. Connecte-toi ou recharge la page.");
+          return;
+        }
 
-    alert(
-      "Demande de retrait de " +
-        montant +
-        " FCFA enregistrée pour le numéro " +
-        rawPhone +
-        ". Elle est en attente de traitement manuel."
-    );
+        const rawMontant = String(document.getElementById("retAmt")?.value || "").trim();
+        const montant = Number(rawMontant.replace(/\s+/g, "").replace(",", "."));
+        const rawPhone = String(document.getElementById("retPhone")?.value || "").trim();
+        const cleanPhone = rawPhone.replace(/\s+/g, "");
 
-    if (typeof closeM === "function") {
-      closeM();
-    }
-  } catch (err) {
-    console.error("Exception confirmerRetraitWave :", err);
-    alert("Une erreur est survenue lors de l'envoi du retrait.");
-  } finally {
-    if (btnRetrait) {
-      btnRetrait.disabled = false;
-      btnRetrait.textContent = "Retrait réel";
-    }
-  }
-}
+        if (!Number.isFinite(montant) || montant < 100) {
+          alert("Entre un montant de retrait valide (minimum 100 FCFA).");
+          return;
+        }
+
+        if (!cleanPhone || cleanPhone.length < 8) {
+          alert("Entre un numéro valide pour recevoir le retrait.");
+          return;
+        }
+
+        const client = sb || window.supabaseClient || null;
+        if (!client) {
+          alert("Client Supabase introuvable.");
+          return;
+        }
+
+        if (btnRetrait) {
+          btnRetrait.disabled = true;
+          btnRetrait.textContent = "Envoi en cours...";
+        }
+
+        try {
+          const fresh = await client.from("players").select("bal").eq("id", resolvedPlayerId).maybeSingle();
+          const soldeActuel = fresh.data && typeof fresh.data.bal !== "undefined"
+            ? Number(fresh.data.bal) || 0
+            : Number(S.bal) || 0;
+
+          if (soldeActuel < montant) {
+            S.bal = soldeActuel;
+            render(false);
+            alert("Solde insuffisant pour effectuer ce retrait (" + fmt(soldeActuel) + " FCFA disponibles).");
+            return;
+          }
+
+          const payload = {
+            player_id: resolvedPlayerId,
+            req_type: "withdrawal",
+            amount: montant,
+            phone: rawPhone,
+            status: "pending"
+          };
+
+          const { error } = await client
+            .from("payment_requests")
+            .insert([payload]);
+
+          if (error) {
+            console.error("Erreur insertion retrait payment_requests :", error);
+            alert("Erreur lors de l'enregistrement du retrait : " + (error.message || "réessaie"));
+            return;
+          }
+
+          const nouveauSolde = soldeActuel - montant;
+          S.bal = nouveauSolde;
+          log("Demande retrait (−" + fmt(montant) + " FCFA)");
+          await syncToSupabase({ bal: nouveauSolde, hist: S.hist });
+          render(false);
+
+          try {
+            localStorage.setItem("km7_last_withdrawal_phone", rawPhone);
+            localStorage.setItem("km7_last_withdrawal_amount", String(montant));
+          } catch (e) {}
+
+          alert(
+            "Demande de retrait de " +
+              montant +
+              " FCFA enregistrée pour le numéro " +
+              rawPhone +
+              ". Elle est en attente de traitement manuel."
+          );
+
+          if (typeof closeM === "function") {
+            closeM();
+          }
+        } catch (err) {
+          console.error("Exception confirmerRetraitWave :", err);
+          alert("Une erreur est survenue lors de l'envoi du retrait.");
+        } finally {
+          if (btnRetrait) {
+            btnRetrait.disabled = false;
+            btnRetrait.textContent = "Retrait réel";
+          }
+        }
+      }
     </script>
   </body>
 </html>
+
