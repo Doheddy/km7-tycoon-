@@ -917,6 +917,105 @@ async function confirmerDepotWave() {
     }
   }
 }
+async function confirmerRetraitWave() {
+  const btnRetrait = document.getElementById("btnConfirmerRetraitWave");
+
+  const resolvedPlayerId =
+    (typeof playerId !== "undefined" && playerId) ||
+    (typeof PLAYER_ID !== "undefined" && PLAYER_ID) ||
+    window.PLAYER_ID ||
+    window.playerId ||
+    (typeof S !== "undefined" && (S?.playerId || S?.player_id)) ||
+    localStorage.getItem("km7_player_id") ||
+    localStorage.getItem("km7_pid") ||
+    localStorage.getItem("player_id") ||
+    localStorage.getItem("playerId") ||
+    null;
+
+  if (!resolvedPlayerId) {
+    alert("Joueur introuvable. Connecte-toi ou recharge la page.");
+    return;
+  }
+
+  const rawMontant = String(document.getElementById("retAmt")?.value || "").trim();
+  const montant = Number(rawMontant.replace(/\s+/g, "").replace(",", "."));
+  const rawPhone = String(document.getElementById("retPhone")?.value || "").trim();
+  const cleanPhone = rawPhone.replace(/\s+/g, "");
+
+  if (!Number.isFinite(montant) || montant < 100) {
+    alert("Entre un montant de retrait valide (minimum 100 FCFA).");
+    return;
+  }
+
+  if (!cleanPhone || cleanPhone.length < 8) {
+    alert("Entre un numéro valide pour recevoir le retrait.");
+    return;
+  }
+
+  const client =
+    (typeof sb !== "undefined" && sb) ||
+    window.supabaseClient ||
+    window.sb ||
+    null;
+
+  if (!client) {
+    alert("Client Supabase introuvable.");
+    return;
+  }
+
+  if (btnRetrait) {
+    btnRetrait.disabled = true;
+    btnRetrait.textContent = "Envoi en cours...";
+  }
+
+  try {
+    const payload = {
+      player_id: resolvedPlayerId,
+      req_type: "withdrawal",
+      amount: montant,
+      status: "pending"
+    };
+
+    const { error } = await client
+      .from("payment_requests")
+      .insert([payload]);
+
+    if (error) {
+      console.error("Erreur insertion retrait payment_requests :", error);
+      alert("Erreur lors de l'enregistrement du retrait : " + (error.message || "réessaie"));
+      if (btnRetrait) {
+        btnRetrait.disabled = false;
+        btnRetrait.textContent = "Retrait réel";
+      }
+      return;
+    }
+
+    try {
+      localStorage.setItem("km7_last_withdrawal_phone", rawPhone);
+      localStorage.setItem("km7_last_withdrawal_amount", String(montant));
+    } catch (e) {}
+
+    alert(
+      "Demande de retrait de " +
+        montant +
+        " FCFA enregistrée pour le numéro " +
+        rawPhone +
+        ". Elle est en attente de traitement manuel."
+    );
+
+    if (typeof closeM === "function") {
+      closeM();
+    }
+  } catch (err) {
+    console.error("Exception confirmerRetraitWave :", err);
+    alert("Une erreur est survenue lors de l'envoi du retrait.");
+  } finally {
+    if (btnRetrait) {
+      btnRetrait.disabled = false;
+      btnRetrait.textContent = "Retrait réel";
+    }
+  }
+}
     </script>
   </body>
 </html>
