@@ -184,17 +184,65 @@
     </div>
 
     <div class="ov" id="m-dep">
-      <div class="box">
-        <h2>Dépôt réel</h2>
-        <label>Montant (Pièces réel)</label>
-        <select id="depAmt">
-          <option>1000</option>
-          <option>5000</option>
-          <option>10000</option>
-        </select>
-        <button class="b" style="width:100%" onclick="confirmerDepotWave()">Déposer</button>
-        <button class="b alt" style="width:100%;margin-top:8px" onclick="closeM()">Fermer</button>
-      </div>
+      <div id="depot-wave-box" style="background:#ffffff;color:#111827;border-radius:16px;padding:18px;max-width:420px;width:100%;margin:auto;font-family:system-ui,-apple-system,sans-serif;">
+  <h2 style="margin:0 0 12px 0;font-size:22px;font-weight:700;color:#991b1b;">Dépôt réel</h2>
+
+  <p style="text-align:center;margin:0 0 14px 0;font-size:15px;color:#374151;">
+    Entre ton numéro et le montant
+  </p>
+
+  <input
+    id="depPhone"
+    type="tel"
+    inputmode="tel"
+    placeholder="Numéro ex: 07 07 07 07 07"
+    style="width:100%;box-sizing:border-box;padding:13px 14px;margin-bottom:12px;border:2px solid #111827;border-radius:10px;font-size:16px;color:#111827;background:#ffffff;outline:none;"
+  />
+
+  <input
+    id="depAmt"
+    type="number"
+    inputmode="numeric"
+    min="100"
+    step="1"
+    placeholder="Montant ex: 5000"
+    style="width:100%;box-sizing:border-box;padding:13px 14px;margin-bottom:16px;border:1.5px solid #d1d5db;border-radius:10px;font-size:16px;color:#111827;background:#ffffff;outline:none;"
+  />
+
+  <p style="text-align:center;margin:0 0 10px 0;font-size:15px;color:#374151;">
+    Choisis le réseau :
+  </p>
+
+  <button
+    id="btnReseauWave"
+    type="button"
+    onclick="selectionnerReseauWave()"
+    style="width:100%;padding:13px;border:none;border-radius:10px;background:#0ea5e9;color:#ffffff;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:8px;"
+  >
+    Wave
+  </button>
+
+  <p id="depReseauStatut" style="text-align:center;margin:0 0 14px 0;font-size:14px;font-weight:600;color:#0284c7;">
+    Réseau sélectionné : Wave
+  </p>
+
+  <button
+    id="btnConfirmerDepotWave"
+    type="button"
+    onclick="confirmerDepotWave()"
+    style="width:100%;padding:13px;border:none;border-radius:10px;background:#15803d;color:#ffffff;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:10px;"
+  >
+    Confirmer le dépôt
+  </button>
+
+  <button
+    type="button"
+    onclick="closeM()"
+    style="width:100%;padding:12px;border:1.5px solid #e11d48;border-radius:10px;background:#ffffff;color:#be123c;font-size:16px;font-weight:700;cursor:pointer;"
+  >
+    Fermer
+  </button>
+</div>
     </div>
 
     <div class="ov" id="m-code">
@@ -734,68 +782,110 @@
       }
 
       const WAVE_BASE_URL = "https://pay.wave.com/m/M_ci_Iadnfju4ARI3/c/ci/";
+let reseauDepotChoisi = "Wave";
 
-      async function confirmerDepotWave(arg1, arg2) {
-        const resolvedPlayerId =
-          (typeof playerId !== "undefined" && playerId) ||
-          (typeof PLAYER_ID !== "undefined" && PLAYER_ID) ||
-          window.PLAYER_ID ||
-          window.playerId ||
-          (typeof S !== "undefined" && (S?.playerId || S?.player_id || S?.userId || S?.id)) ||
-          localStorage.getItem("km7_player_id") ||
-          localStorage.getItem("km7_pid") ||
-          localStorage.getItem("player_id") ||
-          localStorage.getItem("playerId") ||
-          (typeof arg1 === "string" && arg1.trim() ? arg1.trim() : null);
+function selectionnerReseauWave() {
+  reseauDepotChoisi = "Wave";
+  const btn = document.getElementById("btnReseauWave");
+  const statut = document.getElementById("depReseauStatut");
+  if (btn) {
+    btn.style.boxShadow = "0 0 0 3px rgba(2, 132, 199, 0.35)";
+  }
+  if (statut) {
+    statut.textContent = "Réseau sélectionné : Wave";
+  }
+}
 
-        const rawMontant =
-          (typeof arg2 !== "undefined" && arg2 !== null && arg2 !== "" ? arg2 : null) ??
-          (typeof arg1 === "number" || (typeof arg1 === "string" && arg1.trim() !== "" && Number.isFinite(Number(arg1.replace(/\s+/g, "").replace(",", ".")))) ? arg1 : null) ??
-          document.getElementById("depAmt")?.value ??
-          document.querySelector("#m-dep input, #m-dep select")?.value ??
-          "";
+async function confirmerDepotWave() {
+  const btnConfirmer = document.getElementById("btnConfirmerDepotWave");
 
-        const montant = Number(String(rawMontant).replace(/\s+/g, "").replace(",", "."));
+  const resolvedPlayerId =
+    (typeof playerId !== "undefined" && playerId) ||
+    (typeof PLAYER_ID !== "undefined" && PLAYER_ID) ||
+    window.PLAYER_ID ||
+    window.playerId ||
+    (typeof S !== "undefined" && (S?.playerId || S?.player_id)) ||
+    localStorage.getItem("km7_player_id") ||
+    localStorage.getItem("km7_pid") ||
+    localStorage.getItem("player_id") ||
+    localStorage.getItem("playerId") ||
+    null;
 
-        if (!resolvedPlayerId) {
-          alert("Joueur introuvable. Connecte-toi ou recharge la page.");
-          return;
-        }
+  if (!resolvedPlayerId) {
+    alert("Joueur introuvable. Connecte-toi ou recharge la page.");
+    return;
+  }
 
-        if (!Number.isFinite(montant) || montant <= 0) {
-          alert("Entre ou sélectionne un montant valide en FCFA.");
-          return;
-        }
+  const rawPhone = String(document.getElementById("depPhone")?.value || "").trim();
+  const rawMontant = String(document.getElementById("depAmt")?.value || "").trim();
+  const montant = Number(rawMontant.replace(/\s+/g, "").replace(",", "."));
 
-        const client =
-          (typeof supabaseClient !== "undefined" && supabaseClient) ||
-          (typeof sb !== "undefined" && sb) ||
-          window.supabaseClient ||
-          window.sb;
+  if (!Number.isFinite(montant) || montant < 100) {
+    alert("Entre un montant valide (minimum 100 FCFA).");
+    return;
+  }
 
-        if (!client) {
-          alert("Client Supabase introuvable.");
-          return;
-        }
+  if (reseauDepotChoisi !== "Wave") {
+    selectionnerReseauWave();
+  }
 
-        const { error } = await client
-          .from("payment_requests")
-          .insert([{
-            player_id: resolvedPlayerId,
-            req_type: "deposit",
-            amount: montant,
-            status: "pending"
-          }]);
+  const client =
+    (typeof sb !== "undefined" && sb) ||
+    window.supabaseClient ||
+    window.sb ||
+    null;
 
-        if (error) {
-          console.error("Erreur insertion payment_requests :", error);
-          alert("Erreur lors de l'enregistrement de la demande.");
-          return;
-        }
+  if (!client) {
+    alert("Client Supabase introuvable.");
+    return;
+  }
 
-        const waveUrl = `${WAVE_BASE_URL}?amount=${encodeURIComponent(montant)}`;
-        window.open(waveUrl, "_blank", "noopener,noreferrer");
+  if (btnConfirmer) {
+    btnConfirmer.disabled = true;
+    btnConfirmer.textContent = "Traitement...";
+  }
+
+  try {
+    const payload = {
+      player_id: resolvedPlayerId,
+      req_type: "deposit",
+      amount: montant,
+      status: "pending"
+    };
+
+    const { error } = await client
+      .from("payment_requests")
+      .insert([payload]);
+
+    if (error) {
+      console.error("Erreur insertion payment_requests :", error);
+      alert("Erreur lors de l'enregistrement de la demande : " + (error.message || "réessaie"));
+      if (btnConfirmer) {
+        btnConfirmer.disabled = false;
+        btnConfirmer.textContent = "Confirmer le dépôt";
       }
+      return;
+    }
+
+    if (rawPhone) {
+      try {
+        localStorage.setItem("km7_last_deposit_phone", rawPhone);
+      } catch (e) {}
+    }
+
+    const sep = WAVE_BASE_URL.includes("?") ? "&" : "?";
+    const waveUrl = `${WAVE_BASE_URL}${sep}amount=${encodeURIComponent(montant)}`;
+
+    window.location.href = waveUrl;
+  } catch (err) {
+    console.error("Exception confirmerDepotWave :", err);
+    alert("Une erreur est survenue lors de la confirmation du dépôt.");
+    if (btnConfirmer) {
+      btnConfirmer.disabled = false;
+      btnConfirmer.textContent = "Confirmer le dépôt";
+    }
+  }
+}
     </script>
   </body>
 </html>
