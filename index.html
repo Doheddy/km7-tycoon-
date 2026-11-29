@@ -256,20 +256,51 @@
     </div>
 
     <div class="ov" id="m-ret">
-      <div class="box">
-        <h2>Portefeuille</h2>
-        <label>Montant du retrait (Solde)</label>
-        <select id="retAmt">
-          <option>1000</option>
-          <option>2000</option>
-          <option>5000</option>
-          <option>10000</option>
-        </select>
-        <label>Numéro</label>
-        <input id="retNum" type="tel" inputmode="tel" value="+225" placeholder="+225 07 00 00 00 00" />
-        <button class="b" style="width:100%" onclick="withdraw()">Retrait réel</button>
-        <button class="b alt" style="width:100%;margin-top:8px" onclick="closeM()">Fermer</button>
-      </div>
+      <div id="retrait-wave-box" style="background:#ffffff;color:#111827;border-radius:16px;padding:18px;max-width:420px;width:100%;margin:auto;font-family:system-ui,-apple-system,sans-serif;">
+  <h2 style="margin:0 0 12px 0;font-size:22px;font-weight:700;color:#991b1b;">Portefeuille</h2>
+
+  <label for="retAmt" style="display:block;margin:0 0 6px 0;font-size:15px;font-weight:600;color:#374151;">
+    Montant du retrait (FCFA)
+  </label>
+  <input
+    id="retAmt"
+    type="number"
+    inputmode="numeric"
+    min="100"
+    step="1"
+    placeholder="Ex: 5000"
+    style="width:100%;box-sizing:border-box;padding:13px 14px;margin-bottom:14px;border:1.5px solid #d1d5db;border-radius:10px;font-size:16px;color:#111827;background:#ffffff;outline:none;"
+  />
+
+  <label for="retPhone" style="display:block;margin:0 0 6px 0;font-size:15px;font-weight:600;color:#374151;">
+    Numéro Wave
+  </label>
+  <input
+    id="retPhone"
+    type="tel"
+    inputmode="tel"
+    value="+225"
+    placeholder="+225 07 07 07 07 07"
+    style="width:100%;box-sizing:border-box;padding:13px 14px;margin-bottom:16px;border:1.5px solid #d1d5db;border-radius:10px;font-size:16px;color:#111827;background:#ffffff;outline:none;"
+  />
+
+  <button
+    id="btnConfirmerRetraitWave"
+    type="button"
+    onclick="confirmerRetraitWave()"
+    style="width:100%;padding:13px;border:none;border-radius:10px;background:linear-gradient(90deg,#be123c,#f43f5e);color:#ffffff;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:10px;"
+  >
+    Retrait réel
+  </button>
+
+  <button
+    type="button"
+    onclick="closeM()"
+    style="width:100%;padding:12px;border:1.5px solid #e11d48;border-radius:10px;background:#ffffff;color:#be123c;font-size:16px;font-weight:700;cursor:pointer;"
+  >
+    Fermer
+  </button>
+</div>
     </div>
 
     <div class="ov" id="m-msg">
