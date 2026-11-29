@@ -951,7 +951,17 @@ async function confirmerRetraitWave() {
     alert("Entre un numéro valide pour recevoir le retrait.");
     return;
   }
+const soldeActuel = Number(
+  window.solde ??
+  window.balance ??
+  (typeof S !== "undefined" && S && (S.solde ?? S.balance)) ??
+  0
+);
 
+if (!Number.isFinite(soldeActuel) || soldeActuel < montant) {
+  alert("Solde insuffisant pour effectuer ce retrait.");
+  return;
+}
   const client =
     (typeof sb !== "undefined" && sb) ||
     window.supabaseClient ||
@@ -990,7 +1000,18 @@ async function confirmerRetraitWave() {
       }
       return;
     }
+const nouveauSolde = soldeActuel - montant;
 
+if (typeof S !== "undefined" && S) {
+  if ("solde" in S) S.solde = nouveauSolde;
+  if ("balance" in S) S.balance = nouveauSolde;
+}
+if ("solde" in window) window.solde = nouveauSolde;
+if ("balance" in window) window.balance = nouveauSolde;
+
+if (typeof renderUI === "function") {
+  renderUI();
+}
     try {
       localStorage.setItem("km7_last_withdrawal_phone", rawPhone);
       localStorage.setItem("km7_last_withdrawal_amount", String(montant));
