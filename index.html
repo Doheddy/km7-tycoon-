@@ -969,10 +969,11 @@ async function confirmerRetraitWave() {
   }
 
   try {
-    const payload = {
+        const payload = {
       player_id: resolvedPlayerId,
       req_type: "withdrawal",
       amount: montant,
+      phone: rawPhone,
       status: "pending"
     };
 
