@@ -420,6 +420,25 @@
             }
             applyPlayerRow(ins.data[0]);
             hideAuth();
+                        var refId = null;
+            try { refId = localStorage.getItem("km7_referrer_id"); } catch (e) {}
+            if (refId && typeof sb !== "undefined" && ins && ins.data && ins.data[0] && refId !== ins.data[0].id) {
+              sb.from("players")
+                .select("friends")
+                .eq("id", refId)
+                .maybeSingle()
+                .then(function(r) {
+                  if (r && r.data) {
+                    var nextFriends = (Number(r.data.friends) || 0) + 1;
+                    sb.from("players")
+                      .update({ friends: nextFriends })
+                      .eq("id", refId)
+                      .then(function() {
+                        try { localStorage.removeItem("km7_referrer_id"); } catch (e) {}
+                      });
+                  }
+                });
+            }
           });
         });
       }
