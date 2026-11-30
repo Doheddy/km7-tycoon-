@@ -134,14 +134,20 @@
         </div>
       </div>
 
-      <div class="pg" id="p-inv">
+            <div class="pg" id="p-inv">
         <div class="card">
-          <h2>Inviter</h2>
+          <h2>Inviter des amis</h2>
           <p style="font-size:14px">
-            Amis invités dans le jeu :
-            <b id="fr2">3</b>
+            Amis inscrits via ton lien :
+            <b id="fr2">0</b>
           </p>
-          <button class="b" style="width:100%" onclick="invite()">Inviter un ami (réel)</button>
+          <p class="small">Partage ton lien à tes contacts. Le compteur augmente uniquement quand un ami s'inscrit réellement avec ton lien.</p>
+          <input id="refLinkBox" readonly onclick="this.select()" style="width:100%;padding:11px;border:2px solid #f3c2cf;border-radius:10px;font-size:13px;margin:8px 0 12px;background:#fff0f4;color:#2b1320" />
+          <div class="btns" style="flex-direction:column;gap:8px">
+            <button type="button" class="b" style="background:#25D366" onclick="shareInvite('whatsapp')">Partager sur WhatsApp</button>
+            <button type="button" class="b" style="background:#0088cc" onclick="shareInvite('telegram')">Partager sur Telegram</button>
+            <button type="button" class="b alt" onclick="copyInviteLink()">Copier le lien d'invitation</button>
+          </div>
         </div>
       </div>
 
@@ -912,6 +918,61 @@
           }
         }
       }
+      function getInviteUrl() {
+  var base = window.location.origin + window.location.pathname;
+  return (typeof PLAYER_ID !== "undefined" && PLAYER_ID)
+    ? (base + "?ref=" + encodeURIComponent(PLAYER_ID))
+    : base;
+}
+
+function shareInvite(platform) {
+  var url = getInviteUrl();
+  var text = "Rejoins-moi sur KM7 TYCOON ! Inscris-toi ici : " + url;
+  if (platform === "whatsapp") {
+    window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(text), "_blank");
+  } else if (platform === "telegram") {
+    window.open("https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent("Rejoins-moi sur KM7 TYCOON !"), "_blank");
+  }
+}
+
+function copyInviteLink() {
+  var url = getInviteUrl();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(function() {
+      if (typeof msg === "function") {
+        msg("Lien copié", "Ton lien d'invitation a été copié. Colle-le à tes amis !");
+      }
+    });
+  } else {
+    var box = document.getElementById("refLinkBox");
+    if (box) {
+      box.select();
+      document.execCommand("copy");
+    }
+    if (typeof msg === "function") {
+      msg("Lien copié", "Ton lien d'invitation a été copié !");
+    }
+  }
+}
+(function captureReferrer() {
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var ref = params.get("ref");
+    if (ref && ref.trim()) {
+      localStorage.setItem("km7_referrer_id", ref.trim());
+    }
+  } catch (e) {}
+})();
+
+function syncInviteLinkBox() {
+  var refBox = document.getElementById("refLinkBox");
+  if (refBox && typeof getInviteUrl === "function") {
+    refBox.value = getInviteUrl();
+  }
+}
+
+setInterval(syncInviteLinkBox, 1000);
+
       var MS_PER_DAY = 24 * 60 * 60 * 1000;
 var CYCLE_START_KEY = "km7_cycle_start_v1";
 
