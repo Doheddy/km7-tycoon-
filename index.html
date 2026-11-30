@@ -96,11 +96,8 @@
             <button class="b" onclick="openM('m-dep')">Dépôt réel</button>
             <button class="b alt" onclick="openM('m-ret')">Retrait réel</button>
           </div>
-          <div class="small" style="margin-top:8px;text-align:center">
-            Jour en jeu :
-            <b id="day">1</b>
-            ·
-            <a href="#" onclick="nextDay();return false" style="color:var(--red);font-weight:700">Jour suivant ▶</a>
+                    <div class="small" style="margin-top:8px;text-align:center">
+            Jour en jeu : <b id="day">1</b> · <span style="color:var(--mut)">Auto 24h</span>
           </div>
         </div>
 
@@ -915,6 +912,42 @@
           }
         }
       }
+      var MS_PER_DAY = 24 * 60 * 60 * 1000;
+var CYCLE_START_KEY = "km7_cycle_start_v1";
+
+function getCycleStart() {
+  var startVal = null;
+  try {
+    var saved = localStorage.getItem(CYCLE_START_KEY);
+    if (saved) startVal = Number(saved);
+  } catch (e) {}
+
+  if (!startVal || !Number.isFinite(startVal)) {
+    startVal = Date.now();
+    try {
+      localStorage.setItem(CYCLE_START_KEY, String(startVal));
+    } catch (e) {}
+  }
+  return startVal;
+}
+
+function syncAutoDayFromToday() {
+  var startAt = getCycleStart();
+  var elapsed = Math.max(0, Date.now() - startAt);
+  var newDay = Math.floor(elapsed / MS_PER_DAY) + 1;
+
+  if (Number(S.day) !== newDay) {
+    S.day = newDay;
+    if (typeof render === "function") {
+      render(true);
+    }
+  }
+}
+
+S.day = 1;
+getCycleStart();
+syncAutoDayFromToday();
+setInterval(syncAutoDayFromToday, 60000);
     </script>
   </body>
 </html>
