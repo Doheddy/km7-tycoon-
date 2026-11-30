@@ -6,53 +6,73 @@
     <title>KM7 TYCOON</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
-        :root{--blue:#1682d6;--blue2:#0e67b8;--bg:#eaf6ff;--grid:rgba(22,130,214,.09);--card:#ffffff;--ink:#13293d;--muted:#5c768d;--line:#d6eaf8}
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0;overflow-x:hidden}
-  body{
-    font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
-    background-color:var(--bg);
-    background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
-    background-size:22px 22px;
-    color:var(--ink);
-    padding-bottom:84px
-  }
-  .wrap{max-width:480px;margin:0 auto;padding:12px}
-  .banner{background:linear-gradient(135deg,var(--blue),var(--blue2));border-radius:16px;padding:12px 14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(14,103,184,.18)}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 4px 14px rgba(19,41,61,.05)}
-  h1{color:#fff;text-align:center;margin:0;font-size:18px;letter-spacing:.3px}
-  h2{margin:0 0 10px;font-size:16px;color:var(--ink);display:flex;align-items:center;gap:8px}
-  h2::before{content:"";width:4px;height:16px;border-radius:4px;background:var(--blue);display:inline-block}
-  .bal{display:flex;gap:8px}
-  .bal>div{flex:1;background:#f4faff;border:1px solid var(--line);border-radius:12px;padding:10px}
-  .bal b{display:block;font-size:16px;color:var(--blue2);margin-top:4px}
-  .btns{display:flex;gap:8px;margin-top:10px}
-  button{font-family:inherit;border:0;border-radius:12px;padding:11px 12px;font-weight:700;cursor:pointer;font-size:14px}
-  .b{flex:1;background:linear-gradient(180deg,#2596eb,var(--blue2));color:#fff;box-shadow:0 4px 12px rgba(14,103,184,.22)}
-  .b:disabled{opacity:.45}
-  .b.alt{background:#fff;color:var(--blue2);border:1.5px solid var(--blue);box-shadow:none}
-  .notif{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:13px;display:flex;align-items:center;gap:8px;box-shadow:0 3px 10px rgba(19,41,61,.04)}
-  .menu{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
-  .menu button{flex:1 0 66px;min-width:66px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--ink);box-shadow:0 3px 10px rgba(19,41,61,.04)}
-  .prod img,.prod svg{width:76px;height:76px;object-fit:cover;border-radius:12px;flex:0 0 76px;background:#f4faff}
-  .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .cnt{background:#e3f3ff;color:var(--blue2);border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700}
-  .nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;max-width:480px;margin:0 auto;box-shadow:0 -4px 16px rgba(19,41,61,.06);z-index:20}
-  .nav button{flex:1;background:none;border-radius:0;padding:8px 4px;font-size:11px;color:var(--muted)}
-  .nav button span{display:block;font-size:18px;margin-bottom:2px}
-  .nav button.on{color:var(--blue2)}
-  .mis{border:1px solid var(--line);background:#f9fcff;border-radius:12px;padding:10px;margin-bottom:8px}
-  .mis .b{margin-top:8px;width:100%}
-  .bar{height:8px;background:#dceefa;border-radius:999px;overflow:hidden;margin-top:6px}
-  .bar i{display:block;height:100%;background:linear-gradient(90deg,#2596eb,var(--blue2))}
-  .ov{position:fixed;inset:0;background:rgba(19,41,61,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
-  .ov.on{display:flex}
-  .box{background:#fff;border-radius:16px;padding:16px;width:100%;max-width:380px;max-height:85vh;overflow:auto;color:var(--ink)}
-  .box input,.box select{width:100%;padding:10px;border:1px solid #c5dff2;border-radius:10px;margin-top:4px;font-size:14px}
-  .box label{font-size:13px;font-weight:600;display:block;margin-top:10px}
-  .hist{font-size:13px;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
-  .pg{display:none}.pg.on{display:block}
-  .small{font-size:12px;color:var(--muted)}
+      :root{--blue:#1682d6;--blue2:#0e67b8;--bg:#eaf6ff;--grid:rgba(22,130,214,.09);--card:#ffffff;--ink:#13293d;--muted:#5c768d;--line:#d6eaf8;--green:#10b981;--green2:#059669;--red:#ef4444}
+      *{box-sizing:border-box}
+      html,body{margin:0;padding:0;overflow-x:hidden}
+      body{
+        font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+        background-color:var(--bg);
+        background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
+        background-size:22px 22px;
+        color:var(--ink);
+        padding-bottom:84px
+      }
+      .wrap{max-width:480px;margin:0 auto;padding:12px}
+      .banner{background:linear-gradient(135deg,var(--blue),var(--blue2));border-radius:16px;padding:12px 14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(14,103,184,.18)}
+      .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 4px 14px rgba(19,41,61,.05)}
+      h1{color:#fff;text-align:center;margin:0;font-size:18px;letter-spacing:.3px}
+      h2{margin:0 0 10px;font-size:16px;color:var(--ink);display:flex;align-items:center;gap:8px}
+      h2::before{content:"";width:4px;height:16px;border-radius:4px;background:var(--blue);display:inline-block}
+      .bal{display:flex;gap:8px}
+      .bal>div{flex:1;background:#f4faff;border:1px solid var(--line);border-radius:12px;padding:10px}
+      .bal b{display:block;font-size:16px;color:var(--blue2);margin-top:4px}
+      .btns{display:flex;gap:8px;margin-top:10px}
+      button{font-family:inherit;border:0;border-radius:12px;padding:11px 12px;font-weight:700;cursor:pointer;font-size:14px}
+      .b{flex:1;background:linear-gradient(180deg,#2596eb,var(--blue2));color:#fff;box-shadow:0 4px 12px rgba(14,103,184,.22)}
+      .b:disabled{opacity:.45}
+      .b.alt{background:#fff;color:var(--blue2);border:1.5px solid var(--blue);box-shadow:none}
+      .notif{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:13px;display:flex;align-items:center;gap:8px;box-shadow:0 3px 10px rgba(19,41,61,.04)}
+      .menu{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
+      .menu button{flex:1 0 66px;min-width:66px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--ink);box-shadow:0 3px 10px rgba(19,41,61,.04)}
+      .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+      .cnt{background:#e3f3ff;color:var(--blue2);border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700}
+      .nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;max-width:480px;margin:0 auto;box-shadow:0 -4px 16px rgba(19,41,61,.06);z-index:20}
+      .nav button{flex:1;background:none;border-radius:0;padding:8px 4px;font-size:11px;color:var(--muted)}
+      .nav button span{display:block;font-size:18px;margin-bottom:2px}
+      .nav button.on{color:var(--blue2)}
+      .mis{border:1px solid var(--line);background:#f9fcff;border-radius:12px;padding:10px;margin-bottom:8px}
+      .mis .b{margin-top:8px;width:100%}
+      .bar{height:8px;background:#dceefa;border-radius:999px;overflow:hidden;margin-top:6px}
+      .bar i{display:block;height:100%;background:linear-gradient(90deg,#2596eb,var(--blue2))}
+      .ov{position:fixed;inset:0;background:rgba(19,41,61,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+      .ov.on{display:flex}
+      .box{background:#fff;border-radius:16px;padding:16px;width:100%;max-width:380px;max-height:85vh;overflow:auto;color:var(--ink)}
+      .box input,.box select{width:100%;padding:10px;border:1px solid #c5dff2;border-radius:10px;margin-top:4px;font-size:14px}
+      .box label{font-size:13px;font-weight:600;display:block;margin-top:10px}
+      .hist{font-size:13px;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+      .pg{display:none}.pg.on{display:block}
+      .small{font-size:12px;color:var(--muted)}
+
+      /* Cartes produits */
+      .p-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px;box-shadow:0 4px 12px rgba(19,41,61,.05)}
+      .p-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+      .p-brand{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#15803d;line-height:1.1}
+      .p-flag{display:inline-flex;border-radius:4px;overflow:hidden;border:1px solid #e5e7eb}
+      .p-flag i{display:block;width:6px;height:16px}
+      .p-quota{background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;white-space:nowrap}
+      .p-body{display:flex;gap:12px;align-items:flex-start}
+      .p-media{width:96px;height:96px;flex:0 0 96px;border-radius:12px;overflow:hidden;background:#f4faff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative}
+      .p-media img{width:100%;height:100%;object-fit:cover;display:block}
+      .p-info{flex:1;min-width:0}
+      .p-title{font-size:16px;font-weight:800;color:#111827;margin:0 0 6px 0;line-height:1.25}
+      .p-cycle{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#16a34a;margin-bottom:8px;flex-wrap:wrap}
+      .p-cycle span.days{background:#f0fdf4;border:1px solid #bbf7d0;padding:2px 7px;border-radius:8px;color:#15803d}
+      .p-stats{display:flex;justify-content:space-between;gap:8px;margin-top:4px}
+      .p-stat{flex:1;min-width:0}
+      .p-stat b{display:block;font-size:15px;font-weight:800;color:#10b981;line-height:1.2}
+      .p-stat small{display:block;font-size:11px;color:#6b7280;margin-top:2px}
+      .p-buy{width:100%;margin-top:12px;padding:12px 14px;border-radius:999px;background:linear-gradient(90deg,#10b981,#0d9488);color:#fff;font-size:15px;font-weight:700;box-shadow:0 4px 12px rgba(16,185,129,.22)}
+      .p-buy:disabled{background:#9ca3af;box-shadow:none;opacity:.75}
     </style>
   </head>
   <body>
@@ -85,12 +105,12 @@
     </div>
 
     <div class="wrap">
-        <div class="banner">
-    <div style="display:flex;align-items:center;gap:10px;justify-content:center">
-      <span style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.22);display:inline-flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:13px">KM7</span>
-      <h1>KM7 TYCOON</h1>
-    </div>
-  </div>
+      <div class="banner">
+        <div style="display:flex;align-items:center;gap:10px;justify-content:center">
+          <span style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.22);display:inline-flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:13px">KM7</span>
+          <h1>KM7 TYCOON</h1>
+        </div>
+      </div>
 
       <div class="pg on" id="p-home">
         <div class="card">
@@ -110,29 +130,29 @@
             <button class="b" onclick="openM('m-dep')">Dépôt</button>
             <button class="b alt" onclick="openM('m-ret')">Retrait</button>
           </div>
-                    <div class="small" style="margin-top:8px;text-align:center">
-            Jour en jeu : <b id="day">1</b> · <span style="color:var(--mut)">Auto 24h</span>
+          <div class="small" style="margin-top:8px;text-align:center">
+            Jour en jeu : <b id="day">1</b> · <span style="color:var(--muted)">Auto 24h</span>
           </div>
         </div>
 
         <div class="notif" id="notif"></div>
 
         <div class="menu">
-          <button onclick="openM('m-dep')">Dépôt</button>
-          <button onclick="pointage()">Pointage</button>
-          <button onclick="openM('m-code')">Code Cadeau</button>
-          <button onclick="openM('m-ret')">Retrait</button>
-          <button onclick="document.getElementById('missions').scrollIntoView({behavior:'smooth'})">Missions</button>
+          <button onclick="openM('m-dep')"><span>💳</span>Dépôt</button>
+          <button onclick="pointage()"><span>📅</span>Pointage</button>
+          <button onclick="openM('m-code')"><span>🎁</span>Code Cadeau</button>
+          <button onclick="openM('m-ret')"><span>💸</span>Retrait</button>
+          <button onclick="document.getElementById('missions').scrollIntoView({behavior:'smooth'})"><span>🎯</span>Missions</button>
         </div>
 
         <div class="card">
-          <h2>Produits</h2>
+          <h2>Produits électroménagers</h2>
           <div id="prods"></div>
         </div>
 
         <div class="card" id="missions">
           <h2>Missions</h2>
-          <div style="background:#fff0f4;border-radius:12px;padding:10px;font-size:14px">
+          <div style="background:#f0f8ff;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:14px">
             <b>Ma progression</b><br />
             <span id="fr">3</span> Amis invités dans le jeu<br />
             <span id="rw">0</span> Pièces de Récompenses
@@ -148,7 +168,7 @@
         </div>
       </div>
 
-            <div class="pg" id="p-inv">
+      <div class="pg" id="p-inv">
         <div class="card">
           <h2>Inviter des amis</h2>
           <p style="font-size:14px">
@@ -156,7 +176,7 @@
             <b id="fr2">0</b>
           </p>
           <p class="small">Partage ton lien à tes contacts. Le compteur augmente uniquement quand un ami s'inscrit réellement avec ton lien.</p>
-          <input id="refLinkBox" readonly onclick="this.select()" style="width:100%;padding:11px;border:2px solid #f3c2cf;border-radius:10px;font-size:13px;margin:8px 0 12px;background:#fff0f4;color:#2b1320" />
+          <input id="refLinkBox" readonly onclick="this.select()" style="width:100%;padding:11px;border:2px solid #c5dff2;border-radius:10px;font-size:13px;margin:8px 0 12px;background:#f4faff;color:#13293d" />
           <div class="btns" style="flex-direction:column;gap:8px">
             <button type="button" class="b" style="background:#25D366" onclick="shareInvite('whatsapp')">Partager sur WhatsApp</button>
             <button type="button" class="b" style="background:#0088cc" onclick="shareInvite('telegram')">Partager sur Telegram</button>
@@ -256,21 +276,92 @@
         if (PLAYER_ID) localStorage.setItem("km7_player_id", PLAYER_ID);
       } catch (e) {}
 
+      // Les 6 produits électroménagers (dépose tes photos dans img/p1.jpg à img/p6.jpg)
       var P = [
-        { n: 1, price: 4000, d: 1000, tot: 60000 },
-        { n: 2, price: 7000, d: 1750, tot: 105000 }
+        {
+          n: 1,
+          name: "Robot pâtissier",
+          price: 3000,
+          d: 335,
+          days: 30,
+          tot: 10050,
+          quota: 1,
+          img: "img/p1.jpg",
+          badge: "🍰"
+        },
+        {
+          n: 2,
+          name: "Blender Bosch",
+          price: 6000,
+          d: 400,
+          days: 60,
+          tot: 24000,
+          quota: 2,
+          img: "img/p2.jpg",
+          badge: "🥤"
+        },
+        {
+          n: 3,
+          name: "Réchaud double",
+          price: 15000,
+          d: 744,
+          days: 180,
+          tot: 133920,
+          quota: 2,
+          img: "img/p3.jpg",
+          badge: "🔥"
+        },
+        {
+          n: 4,
+          name: "Plaque de cuisson",
+          price: 32000,
+          d: 1584,
+          days: 180,
+          tot: 285120,
+          quota: 2,
+          img: "img/p4.jpg",
+          badge: "🍳"
+        },
+        {
+          n: 5,
+          name: "Réchaud électrique",
+          price: 70000,
+          d: 3840,
+          days: 180,
+          tot: 691200,
+          quota: 2,
+          img: "img/p5.jpg",
+          badge: "⚡"
+        },
+        {
+          n: 6,
+          name: "Friteuse sans huile Air",
+          price: 150000,
+          d: 8280,
+          days: 180,
+          tot: 1490400,
+          quota: 2,
+          img: "img/p6.jpg",
+          badge: "🍟"
+        }
       ];
+
       var M = [
         { lv: 1, need: 3, r: 1000 },
         { lv: 2, need: 10, r: 3000 },
         { lv: 3, need: 30, r: 8000 }
       ];
+
+      function makeZeroArr(val) {
+        return P.map(function() { return typeof val === "function" ? val() : val; });
+      }
+
       var S = {
         bal: 0,
         ben: 0,
         day: 1,
-        own: [0, 0],
-        last: [[], []],
+        own: makeZeroArr(0),
+        last: makeZeroArr(function() { return []; }),
         friends: 3,
         rw: 0,
         mdone: [],
@@ -281,7 +372,7 @@
       };
 
       function normalizeOwn(arr) {
-        var base = [0, 0];
+        var base = makeZeroArr(0);
         if (!Array.isArray(arr)) return base;
         for (var i = 0; i < P.length; i++) {
           base[i] = Number(arr[i]) || 0;
@@ -290,7 +381,7 @@
       }
 
       function normalizeLast(arr) {
-        var base = [[], []];
+        var base = makeZeroArr(function() { return []; });
         if (!Array.isArray(arr)) return base;
         for (var i = 0; i < P.length; i++) {
           base[i] = Array.isArray(arr[i]) ? arr[i] : [];
@@ -420,7 +511,7 @@
             bal: 0,
             ben: 0,
             day: 1,
-            own: [0, 0],
+            own: makeZeroArr(0),
             hist: [],
             updated_at: new Date().toISOString()
           };
@@ -434,7 +525,7 @@
             }
             applyPlayerRow(ins.data[0]);
             hideAuth();
-                        var refId = null;
+            var refId = null;
             try { refId = localStorage.getItem("km7_referrer_id"); } catch (e) {}
             if (refId && typeof sb !== "undefined" && ins && ins.data && ins.data[0] && refId !== ins.data[0].id) {
               sb.from("players")
@@ -503,8 +594,20 @@
         S.hist = S.hist.slice(0, 40);
       }
 
-      function car() {
-        return '<svg viewBox="0 0 320 140"><rect width="320" height="140" fill="#ffe3ea"/><path d="M40 95l24-34c4-6 10-9 17-9h110c8 0 15 3 20 9l30 34c10 2 18 8 18 18v6H22v-6c0-9 8-16 18-18z" fill="#d6213f"/><path d="M82 60h54v32H66zM146 60h42l26 32h-68z" fill="#bfe7ff"/><circle cx="90" cy="118" r="20" fill="#222"/><circle cx="90" cy="118" r="9" fill="#ccc"/><circle cx="230" cy="118" r="20" fill="#222"/><circle cx="230" cy="118" r="9" fill="#ccc"/></svg>';
+      function fallbackApplianceSvg(p) {
+        var icon = (p && p.badge) ? p.badge : "🔌";
+        return '<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#e3f3ff,#f4faff);color:#0e67b8;font-size:28px;font-weight:800">' +
+          '<span>' + icon + '</span>' +
+          '<span style="font-size:10px;margin-top:4px;color:#5c768d">IMG #' + (p ? p.n : "") + '</span>' +
+        '</div>';
+      }
+
+      function renderProductImage(p) {
+        var src = p.img || "";
+        return '<div class="p-media">' +
+          '<img src="' + src + '" alt="' + p.name + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'" />' +
+          '<div style="display:' + (src ? 'none' : 'flex') + ';width:100%;height:100%">' + fallbackApplianceSvg(p) + '</div>' +
+        '</div>';
       }
 
       function cleanRealLabels() {
@@ -515,7 +618,7 @@
           var t = n.nodeValue;
           if (!t) continue;
           var nt = t
-            .replace(/Produit\s+VIRTUEL/gi, "Pack")
+            .replace(/Produit\s+VIRTUEL/gi, "Produit")
             .replace(/Pièces\s+Virtuelles?/gi, "FCFA")
             .replace(/Pièces\s+réel(?:les?)?/gi, "FCFA")
             .replace(/Pièces\s+de\s+Récompenses?/gi, "FCFA de Récompense")
@@ -550,16 +653,32 @@
         ["fr", "fr2", "fr3"].forEach(function(i) { $(i).textContent = S.friends; });
 
         $("prods").innerHTML = P.map(function(p, i) {
-          var canBuy = S.own[i] < 4 && (Number(S.bal) || 0) >= p.price;
-          return '<div class="card prod" style="box-shadow:none;border:1px solid #f3c2cf">' +
-            '<b>Pack #' + p.n + '</b>' +
-            (i === 0 ? car() : '') +
-            '<div class="row"><span>Prix</span><b>' + fmt(p.price) + ' FCFA</b></div>' +
-            '<div class="row"><span>Récompense quotidienne</span><b>' + fmt(p.d) + ' FCFA' + (i === 0 ? ' pendant 60 jours en jeu' : '') + '</b></div>' +
-            '<div class="row"><span>Total</span><b>' + fmt(p.tot) + ' FCFA</b></div>' +
-            '<div class="row"><span>Possédé</span><span class="cnt">' + S.own[i] + '/4</span></div>' +
-            '<button class="b" style="width:100%" onclick="buy(' + i + ')"' + (S.own[i] >= 4 ? ' disabled' : '') + '>' +
-            (S.own[i] >= 4 ? 'Limite atteinte' : canBuy ? 'ACHETER avec FCFA' : 'Solde insuffisant (' + fmt(p.price) + ' FCFA)') +
+          var owned = Number(S.own[i]) || 0;
+          var maxQ = Number(p.quota) || 2;
+          var full = owned >= maxQ;
+          var canBuy = !full && (Number(S.bal) || 0) >= p.price;
+
+          return '<div class="p-card">' +
+            '<div class="p-top">' +
+              '<div class="p-brand">' +
+                '<span class="p-flag"><i style="background:#f77f00"></i><i style="background:#ffffff"></i><i style="background:#009e60"></i></span>' +
+                '<span>2026<br>2031</span>' +
+              '</div>' +
+              '<span class="p-quota">Quota ' + owned + ' / ' + maxQ + '</span>' +
+            '</div>' +
+            '<div class="p-body">' +
+              renderProductImage(p) +
+              '<div class="p-info">' +
+                '<h3 class="p-title">' + p.name + '</h3>' +
+                '<div class="p-cycle"><span>Cycle de profit</span><span class="days">' + p.days + ' jours</span></div>' +
+                '<div class="p-stats">' +
+                  '<div class="p-stat"><b>F ' + fmt(p.d) + '</b><small>Profit quotidien</small></div>' +
+                  '<div class="p-stat"><b>F ' + fmt(p.tot) + '</b><small>Revenu total</small></div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" class="p-buy" onclick="buy(' + i + ')"' + (full ? ' disabled' : '') + '>' +
+              (full ? 'Quota atteint (' + owned + '/' + maxQ + ')' : (canBuy ? 'Buy ' + p.price : 'Buy ' + p.price + ' · Solde insuffisant')) +
             '</button>' +
           '</div>';
         }).join("");
@@ -567,9 +686,9 @@
         var h = "";
         P.forEach(function(p, i) {
           for (var k = 0; k < S.own[i]; k++) {
-            var o = S.last[i][k] || { left: 60, c: 0 };
+            var o = S.last[i][k] || { left: p.days, c: 0 };
             var ok = o.c !== S.day && o.left > 0;
-            h += '<div class="mis"><b>Pack #' + p.n + '</b> (n°' + (k + 1) + ')<br>Reste : ' + o.left + ' jours en jeu · +' + fmt(p.d) + '/jour' +
+            h += '<div class="mis"><b>' + p.name + '</b> (n°' + (k + 1) + ')<br>Reste : ' + o.left + ' jours en jeu · +' + fmt(p.d) + '/jour' +
               '<button class="b" onclick="collect(' + i + ',' + k + ')"' + (ok ? '' : ' disabled') + '>' +
               (o.left <= 0 ? 'Terminé' : ok ? 'Collecter' : 'Déjà collecté aujourd’hui') +
               '</button></div>';
@@ -612,7 +731,7 @@
       function cleanStr(str) {
         if (typeof str !== "string") return str;
         return str
-          .replace(/Produit\s+VIRTUEL/gi, "Pack")
+          .replace(/Produit\s+VIRTUEL/gi, "Produit")
           .replace(/Pièces\s+Virtuelles?/gi, "FCFA")
           .replace(/Pièces\s+réel(?:les?)?/gi, "FCFA")
           .replace(/Pièces\s+de\s+Récompenses?/gi, "FCFA de Récompense")
@@ -633,14 +752,15 @@
         if (!p) return;
         S.own = normalizeOwn(S.own);
         S.last = normalizeLast(S.last);
+        var maxQ = Number(p.quota) || 2;
 
-        if ((S.own[i] || 0) >= 4) {
-          msg("Achat", "Limite de 4 packs atteinte.");
+        if ((S.own[i] || 0) >= maxQ) {
+          msg("Achat", "Quota maximum (" + maxQ + ") atteint pour " + p.name + ".");
           return;
         }
 
         if (!sb || !PLAYER_ID) {
-          msg("Connexion requise", "Connectez-vous pour acheter un pack.");
+          msg("Connexion requise", "Connectez-vous pour acheter un produit.");
           return;
         }
 
@@ -654,7 +774,7 @@
           if (soldeReel < p.price) {
             S.bal = soldeReel;
             render(false);
-            msg("Solde insuffisant", "Votre solde est de " + fmt(soldeReel) + " FCFA (prix du pack : " + fmt(p.price) + " FCFA).");
+            msg("Solde insuffisant", "Votre solde est de " + fmt(soldeReel) + " FCFA (prix : " + fmt(p.price) + " FCFA).");
             return;
           }
 
@@ -663,11 +783,11 @@
           nextOwn[i] = (nextOwn[i] || 0) + 1;
 
           if (!Array.isArray(S.last[i])) S.last[i] = [];
-          S.last[i].push({ left: 60, c: 0 });
+          S.last[i].push({ left: p.days, c: 0 });
 
           S.bal = nouveauSolde;
           S.own = nextOwn;
-          log("Achat Pack #" + p.n + " (−" + fmt(p.price) + " FCFA)");
+          log("Achat " + p.name + " (−" + fmt(p.price) + " FCFA)");
 
           await syncToSupabase({
             bal: nouveauSolde,
@@ -676,7 +796,7 @@
           });
 
           render(false);
-          msg("Achat réussi", "Pack #" + p.n + " acheté ! Nouveau solde : " + fmt(nouveauSolde) + " FCFA.");
+          msg("Achat réussi", p.name + " acheté ! Nouveau solde : " + fmt(nouveauSolde) + " FCFA.");
         } catch (e) {
           msg("Erreur d'achat", e.message || "Impossible de valider l'achat sur Supabase.");
         }
@@ -689,7 +809,7 @@
         o.left--;
         S.bal = (Number(S.bal) || 0) + P[i].d;
         S.ben = (Number(S.ben) || 0) + P[i].d;
-        log("Collecte Pack #" + P[i].n + " (+" + fmt(P[i].d) + " FCFA)");
+        log("Collecte " + P[i].name + " (+" + fmt(P[i].d) + " FCFA)");
         render(true);
       }
 
@@ -951,97 +1071,99 @@
           }
         }
       }
+
       function getInviteUrl() {
-  var base = window.location.origin + window.location.pathname;
-  return (typeof PLAYER_ID !== "undefined" && PLAYER_ID)
-    ? (base + "?ref=" + encodeURIComponent(PLAYER_ID))
-    : base;
-}
-
-function shareInvite(platform) {
-  var url = getInviteUrl();
-  var text = "Rejoins-moi sur KM7 TYCOON ! Inscris-toi ici : " + url;
-  if (platform === "whatsapp") {
-    window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(text), "_blank");
-  } else if (platform === "telegram") {
-    window.open("https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent("Rejoins-moi sur KM7 TYCOON !"), "_blank");
-  }
-}
-
-function copyInviteLink() {
-  var url = getInviteUrl();
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(url).then(function() {
-      if (typeof msg === "function") {
-        msg("Lien copié", "Ton lien d'invitation a été copié. Colle-le à tes amis !");
+        var base = window.location.origin + window.location.pathname;
+        return (typeof PLAYER_ID !== "undefined" && PLAYER_ID)
+          ? (base + "?ref=" + encodeURIComponent(PLAYER_ID))
+          : base;
       }
-    });
-  } else {
-    var box = document.getElementById("refLinkBox");
-    if (box) {
-      box.select();
-      document.execCommand("copy");
-    }
-    if (typeof msg === "function") {
-      msg("Lien copié", "Ton lien d'invitation a été copié !");
-    }
-  }
-}
-(function captureReferrer() {
-  try {
-    var params = new URLSearchParams(window.location.search);
-    var ref = params.get("ref");
-    if (ref && ref.trim()) {
-      localStorage.setItem("km7_referrer_id", ref.trim());
-    }
-  } catch (e) {}
-})();
 
-function syncInviteLinkBox() {
-  var refBox = document.getElementById("refLinkBox");
-  if (refBox && typeof getInviteUrl === "function") {
-    refBox.value = getInviteUrl();
-  }
-}
+      function shareInvite(platform) {
+        var url = getInviteUrl();
+        var text = "Rejoins-moi sur KM7 TYCOON ! Inscris-toi ici : " + url;
+        if (platform === "whatsapp") {
+          window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(text), "_blank");
+        } else if (platform === "telegram") {
+          window.open("https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent("Rejoins-moi sur KM7 TYCOON !"), "_blank");
+        }
+      }
 
-setInterval(syncInviteLinkBox, 1000);
+      function copyInviteLink() {
+        var url = getInviteUrl();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function() {
+            if (typeof msg === "function") {
+              msg("Lien copié", "Ton lien d'invitation a été copié. Colle-le à tes amis !");
+            }
+          });
+        } else {
+          var box = document.getElementById("refLinkBox");
+          if (box) {
+            box.select();
+            document.execCommand("copy");
+          }
+          if (typeof msg === "function") {
+            msg("Lien copié", "Ton lien d'invitation a été copié !");
+          }
+        }
+      }
+
+      (function captureReferrer() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var ref = params.get("ref");
+          if (ref && ref.trim()) {
+            localStorage.setItem("km7_referrer_id", ref.trim());
+          }
+        } catch (e) {}
+      })();
+
+      function syncInviteLinkBox() {
+        var refBox = document.getElementById("refLinkBox");
+        if (refBox && typeof getInviteUrl === "function") {
+          refBox.value = getInviteUrl();
+        }
+      }
+
+      setInterval(syncInviteLinkBox, 1000);
 
       var MS_PER_DAY = 24 * 60 * 60 * 1000;
-var CYCLE_START_KEY = "km7_cycle_start_v1";
+      var CYCLE_START_KEY = "km7_cycle_start_v1";
 
-function getCycleStart() {
-  var startVal = null;
-  try {
-    var saved = localStorage.getItem(CYCLE_START_KEY);
-    if (saved) startVal = Number(saved);
-  } catch (e) {}
+      function getCycleStart() {
+        var startVal = null;
+        try {
+          var saved = localStorage.getItem(CYCLE_START_KEY);
+          if (saved) startVal = Number(saved);
+        } catch (e) {}
 
-  if (!startVal || !Number.isFinite(startVal)) {
-    startVal = Date.now();
-    try {
-      localStorage.setItem(CYCLE_START_KEY, String(startVal));
-    } catch (e) {}
-  }
-  return startVal;
-}
+        if (!startVal || !Number.isFinite(startVal)) {
+          startVal = Date.now();
+          try {
+            localStorage.setItem(CYCLE_START_KEY, String(startVal));
+          } catch (e) {}
+        }
+        return startVal;
+      }
 
-function syncAutoDayFromToday() {
-  var startAt = getCycleStart();
-  var elapsed = Math.max(0, Date.now() - startAt);
-  var newDay = Math.floor(elapsed / MS_PER_DAY) + 1;
+      function syncAutoDayFromToday() {
+        var startAt = getCycleStart();
+        var elapsed = Math.max(0, Date.now() - startAt);
+        var newDay = Math.floor(elapsed / MS_PER_DAY) + 1;
 
-  if (Number(S.day) !== newDay) {
-    S.day = newDay;
-    if (typeof render === "function") {
-      render(true);
-    }
-  }
-}
+        if (Number(S.day) !== newDay) {
+          S.day = newDay;
+          if (typeof render === "function") {
+            render(true);
+          }
+        }
+      }
 
-S.day = 1;
-getCycleStart();
-syncAutoDayFromToday();
-setInterval(syncAutoDayFromToday, 60000);
+      S.day = 1;
+      getCycleStart();
+      syncAutoDayFromToday();
+      setInterval(syncAutoDayFromToday, 60000);
     </script>
   </body>
 </html>
