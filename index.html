@@ -903,10 +903,10 @@
         const rawMontant = String(document.getElementById("depAmt")?.value || "").trim();
         const montant = Number(rawMontant.replace(/\s+/g, "").replace(",", "."));
 
-        if (!Number.isFinite(montant) || montant < 100) {
-          alert("Entre un montant valide (minimum 100 FCFA).");
-          return;
-        }
+        if (!Number.isFinite(montant) || montant < 3000) {
+  alert("Le dépôt minimum est de 3 000 FCFA.");
+  return;
+}
 
         if (reseauDepotChoisi !== "Wave") {
           selectionnerReseauWave();
@@ -984,6 +984,14 @@
           return;
         }
 
+var totalProduitsAchetes = Array.isArray(S.own)
+  ? S.own.reduce(function(acc, val) { return acc + (Number(val) || 0); }, 0)
+  : 0;
+
+if (totalProduitsAchetes <= 0) {
+  alert("Vous devez acheter au moins un produit avant d'effectuer un retrait.");
+  return;
+}
         if (!cleanPhone || cleanPhone.length < 8) {
           alert("Entre un numéro valide pour recevoir le retrait.");
           return;
