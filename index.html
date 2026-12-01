@@ -1156,6 +1156,81 @@ if (totalProduitsAchetes <= 0) {
       }
 
       setInterval(syncInviteLinkBox, 1000);
+      
+    function getMyReferralCode() {
+  try {
+    if (typeof getInviteUrl === "function") {
+      var u = new URL(getInviteUrl());
+      var refParam = u.searchParams.get("ref");
+      if (refParam) return String(refParam).trim();
+    }
+  } catch (e) {}
+  return String(
+    (typeof PLAYER_ID !== "undefined" && PLAYER_ID) ||
+    localStorage.getItem("km7_player_id") ||
+    "KM7"
+  ).trim();
+}
+
+function copyRefCode() {
+  var code = getMyReferralCode();
+  var textToCopy = code || "";
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(textToCopy).catch(function() {});
+  }
+  var temp = document.createElement("textarea");
+  temp.value = textToCopy;
+  document.body.appendChild(temp);
+  temp.select();
+  try { document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(temp);
+  if (typeof msg === "function") {
+    msg("Code copié", "Ton code de parrainage (" + textToCopy + ") a été copié !");
+  }
+}
+
+function syncInviteDashboardStats() {
+  var codeEl = document.getElementById("myRefCode");
+  if (codeEl) {
+    codeEl.textContent = getMyReferralCode();
+  }
+
+  var totalAmis = Number((typeof S !== "undefined" && S && S.friends) || 0);
+  if (!Number.isFinite(totalAmis) || totalAmis < 0) totalAmis = 0;
+
+  var actifsCount = totalAmis;
+
+  var commissionsTotal = 0;
+  if (typeof M !== "undefined" && Array.isArray(M)) {
+    for (var i = 0; i < M.length; i++) {
+      var done = Array.isArray(S && S.mdone) && S.mdone.indexOf(M[i].lv) !== -1;
+      if (done || totalAmis >= Number(M[i].need || 0)) {
+        commissionsTotal += Number(M[i].r || 0);
+      }
+    }
+  }
+
+  var investTotal = 0;
+  if (typeof S !== "undefined" && S && Array.isArray(S.own) && typeof P !== "undefined" && Array.isArray(P)) {
+    for (var j = 0; j < P.length; j++) {
+      var qty = Number(S.own[j] || 0);
+      var price = Number((P[j] && P[j].price) || 0);
+      if (qty > 0 && price > 0) investTotal += qty * price;
+    }
+  }
+
+  var elTotal = document.getElementById("invStatTotal");
+  var elActifs = document.getElementById("invStatActifs");
+  var elComm = document.getElementById("invStatComm");
+  var elInvest = document.getElementById("invStatInvest");
+
+  if (elTotal) elTotal.textContent = totalAmis;
+  if (elActifs) elActifs.textContent = actifsCount;
+  if (elComm) elComm.textContent = commissionsTotal;
+  if (elInvest) elInvest.textContent = investTotal;
+}
+
+setInterval(syncInviteDashboardStats, 1000);
 
       var MS_PER_DAY = 24 * 60 * 60 * 1000;
       var CYCLE_START_KEY = "km7_cycle_start_v1";
