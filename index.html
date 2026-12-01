@@ -169,21 +169,50 @@
       </div>
 
       <div class="pg" id="p-inv">
-        <div class="card">
-          <h2>Inviter des amis</h2>
-          <p style="font-size:14px">
-            Amis inscrits via ton lien :
-            <b id="fr2">0</b>
-          </p>
-          <p class="small">Partage ton lien à tes contacts. Le compteur augmente uniquement quand un ami s'inscrit réellement avec ton lien.</p>
-          <input id="refLinkBox" readonly onclick="this.select()" style="width:100%;padding:11px;border:2px solid #c5dff2;border-radius:10px;font-size:13px;margin:8px 0 12px;background:#f4faff;color:#13293d" />
-          <div class="btns" style="flex-direction:column;gap:8px">
-            <button type="button" class="b" style="background:#25D366" onclick="shareInvite('whatsapp')">Partager sur WhatsApp</button>
-            <button type="button" class="b" style="background:#0088cc" onclick="shareInvite('telegram')">Partager sur Telegram</button>
-            <button type="button" class="b alt" onclick="copyInviteLink()">Copier le lien d'invitation</button>
-          </div>
-        </div>
+  <div class="card" style="background:linear-gradient(135deg,#0f62fe,#0043ce);color:#fff;border-radius:16px;padding:16px;margin-bottom:14px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <span style="font-weight:700;font-size:15px;">Inviter &amp; Équipe</span>
+      <span style="background:rgba(255,255,255,0.2);padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;">● LIVE</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div style="background:rgba(255,255,255,0.14);border-radius:12px;padding:12px;text-align:center;">
+        <div id="invStatTotal" style="font-size:20px;font-weight:800;">0</div>
+        <div style="font-size:12px;opacity:0.92;">Équipe totale</div>
       </div>
+      <div style="background:rgba(255,255,255,0.14);border-radius:12px;padding:12px;text-align:center;">
+        <div id="invStatActifs" style="font-size:20px;font-weight:800;">0</div>
+        <div style="font-size:12px;opacity:0.92;">Membres actifs</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.14);border-radius:12px;padding:12px;text-align:center;">
+        <div id="invStatComm" style="font-size:20px;font-weight:800;">0</div>
+        <div style="font-size:12px;opacity:0.92;">Commissions (FCFA)</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.14);border-radius:12px;padding:12px;text-align:center;">
+        <div id="invStatInvest" style="font-size:20px;font-weight:800;">0</div>
+        <div style="font-size:12px;opacity:0.92;">Investissement total</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="border-radius:16px;padding:16px;">
+    <h3 style="margin:0 0 8px;font-size:15px;">Mon lien d'invitation</h3>
+    <p class="small" style="margin:0 0 10px;">Amis inscrits via ton lien : <b id="fr2">0</b></p>
+    <input id="refLinkBox" readonly style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px dashed #0f62fe;border-radius:10px;background:#f4f8ff;font-size:13px;margin-bottom:10px;">
+    <button type="button" class="b" style="width:100%;margin-bottom:14px;" onclick="if(typeof copyRefLink==='function')copyRefLink()">COPIER LE LIEN</button>
+
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.5px;color:#64748b;">CODE DE PARRAINAGE</div>
+        <div id="myRefCode" style="font-size:18px;font-weight:800;letter-spacing:2px;color:#0f172a;margin-top:2px;">---</div>
+      </div>
+      <button type="button" class="b alt" style="padding:8px 14px;" onclick="if(typeof copyRefCode==='function')copyRefCode()">Copier</button>
+    </div>
+
+    <div class="btns" style="display:flex;gap:10px;">
+      <button type="button" class="b" style="flex:1;background:#25D366;border-color:#25D366;" onclick="if(typeof shareWhatsApp==='function')shareWhatsApp()">WhatsApp</button>
+    </div>
+  </div>
+</div>
 
       <div class="pg" id="p-team">
         <div class="card">
