@@ -235,14 +235,17 @@
     </div>
 
     <div class="ov" id="m-code">
-      <div class="box">
-        <h2>Code Cadeau</h2>
-        <label>Entrez un code (essayez KM7GIFT)</label>
-        <input id="codeIn" placeholder="CODE" />
-        <button class="b" style="width:100%" onclick="useCode()">Valider</button>
-        <button class="b alt" style="width:100%;margin-top:8px" onclick="closeM()">Fermer</button>
-      </div>
-    </div>
+  <div class="box">
+    <h2>Code Cadeau</h2>
+    <p style="font-size:13px;color:#555;margin:0 0 10px 0;">
+      Rejoins notre groupe WhatsApp pour récupérer le code cadeau du jour et gagner <strong>500 FCFA</strong> dans ton Dépôt Solde (1 utilisation par joueur).
+    </p>
+    <label for="codeIn">Entrez votre code cadeau</label>
+    <input id="codeIn" placeholder="Ex : KM7..." />
+    <button class="b" style="width:100%" onclick="useCode()">Valider</button>
+    <button class="b alt" style="width:100%;margin-top:8px" onclick="closeM()">Fermer</button>
+  </div>
+</div>
 
     <div class="ov" id="m-ret">
       <div id="retrait-wave-box" style="background:#ffffff;color:#111827;border-radius:16px;padding:18px;max-width:420px;width:100%;margin:auto;font-family:system-ui,-apple-system,sans-serif;">
@@ -825,20 +828,6 @@
         msg("Pointage réussi", "+2 000 FCFA");
       }
 
-      function useCode() {
-        var c = $("codeIn").value.trim().toUpperCase();
-        if (c === "KM7GIFT" && !S.code) {
-          S.code = 1;
-          S.bal = (Number(S.bal) || 0) + 500;
-          log("Code cadeau (+500 FCFA)");
-          render(true);
-          msg("Code Cadeau", "+500 FCFA !");
-        } else {
-          msg("Code Cadeau", c === "KM7GIFT" ? "Code déjà utilisé." : "Code invalide.");
-        }
-        $("codeIn").value = "";
-      }
-
       function invite() { S.friends++; log("Ami invité"); render(true); }
 
       function claim(l) {
@@ -1164,6 +1153,54 @@
       getCycleStart();
       syncAutoDayFromToday();
       setInterval(syncAutoDayFromToday, 60000);
+      var VALID_GIFT_CODES = ["KM7GIFT", "KM7VIP500", "KM7GROUPE"];
+
+function useCode() {
+  var inp = document.getElementById("codeIn");
+  if (!inp) return;
+  var rawCode = inp.value.trim().toUpperCase();
+
+  if (!rawCode) {
+    alert("Veuillez entrer un code cadeau.");
+    return;
+  }
+
+  if (VALID_GIFT_CODES.indexOf(rawCode) === -1) {
+    alert("Code cadeau invalide. Rejoignez le groupe WhatsApp pour obtenir un code actif.");
+    return;
+  }
+
+  if (!Array.isArray(S.usedCodes)) {
+    S.usedCodes = [];
+  }
+
+  if (S.usedCodes.indexOf(rawCode) !== -1) {
+    alert("Vous avez déjà utilisé ce code cadeau !");
+    return;
+  }
+
+  var bonus = 500;
+  S.bal = (Number(S.bal) || 0) + bonus;
+  S.usedCodes.push(rawCode);
+
+  if (!Array.isArray(S.hist)) {
+    S.hist = [];
+  }
+  S.hist.unshift({
+    type: "Code cadeau",
+    code: rawCode,
+    amount: bonus,
+    date: new Date().toLocaleString()
+  });
+
+  inp.value = "";
+  if (typeof render === "function") render();
+  if (typeof saveState === "function") saveState();
+  if (typeof syncToSupabase === "function") syncToSupabase();
+  if (typeof closeM === "function") closeM();
+
+  alert("Félicitations ! +500 FCFA ont été ajoutés à votre Dépôt Solde.");
+}
     </script>
   </body>
 </html>
