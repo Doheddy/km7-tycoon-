@@ -863,6 +863,14 @@
       function invite() { S.friends++; log("Ami invité"); render(true); }
 
       function claim(l) {
+        var totalProduitsAchetes = Array.isArray(S.own)
+  ? S.own.reduce(function(acc, val) { return acc + (Number(val) || 0); }, 0)
+  : 0;
+
+if (totalProduitsAchetes <= 0) {
+  alert("Vous devez d'abord faire un achat avant de pouvoir bénéficier de cette récompense.");
+  return;
+}
         var m = M[l - 1];
         if (!m || S.friends < m.need || S.mdone.indexOf(l) > -1) return;
         S.mdone.push(l);
