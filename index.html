@@ -1166,35 +1166,65 @@ if (totalProduitsAchetes <= 0) {
       setInterval(syncInviteLinkBox, 1000);
       
     function getMyReferralCode() {
-  try {
-    if (typeof getInviteUrl === "function") {
-      var u = new URL(getInviteUrl());
-      var refParam = u.searchParams.get("ref");
-      if (refParam) return String(refParam).trim();
-    }
-  } catch (e) {}
-  return String(
+  var saved = localStorage.getItem("km7_ref_code_4d");
+  if (saved && /^\d{4}$/.test(saved)) {
+    return saved;
+  }
+  var base = String(
     (typeof PLAYER_ID !== "undefined" && PLAYER_ID) ||
     localStorage.getItem("km7_player_id") ||
-    "KM7"
-  ).trim();
+    ""
+  );
+  var sum = 0;
+  for (var i = 0; i < base.length; i++) {
+    sum = (sum * 31 + base.charCodeAt(i)) % 9000;
+  }
+  var code4 = String(1000 + Math.abs(sum)).slice(0, 4);
+  localStorage.setItem("km7_ref_code_4d", code4);
+  return code4;
+}
+
+function copyTextSafe(text, titre, message) {
+  var val = String(text || "");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(val).catch(function() {});
+  }
+  var temp = document.createElement("textarea");
+  temp.value = val;
+  temp.setAttribute("readonly", "");
+  temp.style.position = "fixed";
+  temp.style.opacity = "0";
+  document.body.appendChild(temp);
+  temp.select();
+  try {
+    document.execCommand("copy");
+  } catch (e) {}
+  document.body.removeChild(temp);
+  if (typeof msg === "function") {
+    msg(titre, message);
+  } else {
+    alert(message);
+  }
 }
 
 function copyRefCode() {
   var code = getMyReferralCode();
-  var textToCopy = code || "";
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(textToCopy).catch(function() {});
-  }
-  var temp = document.createElement("textarea");
-  temp.value = textToCopy;
-  document.body.appendChild(temp);
-  temp.select();
-  try { document.execCommand("copy"); } catch (e) {}
-  document.body.removeChild(temp);
-  if (typeof msg === "function") {
-    msg("Code copié", "Ton code de parrainage (" + textToCopy + ") a été copié !");
-  }
+  copyTextSafe(code, "Code copié", "Ton code de parrainage (" + code + ") a été copié !");
+}
+
+function copyRefLink() {
+  var box = document.getElementById("refLinkBox");
+  var link = (box && box.value) || (typeof getInviteUrl === "function" ? getInviteUrl() : window.location.href);
+  copyTextSafe(link, "Lien copié", "Ton lien d'invitation a été copié !");
+}
+
+function shareWhatsApp() {
+  var code = getMyReferralCode();
+  var box = document.getElementById("refLinkBox");
+  var link = (box && box.value) || (typeof getInviteUrl === "function" ? getInviteUrl() : window.location.href);
+  var texte = "Rejoins KM7 TYCOON et commence à gagner dès aujourd'hui ! Code parrainage : " + code + " | Mon lien : " + link;
+  var urlWa = "https://api.whatsapp.com/send?text=" + encodeURIComponent(texte);
+  window.open(urlWa, "_blank");
 }
 
 function syncInviteDashboardStats() {
