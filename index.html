@@ -526,6 +526,91 @@
         if (el) el.style.display = "none";
       }
 
+function extractRefCodeFromUrl() {
+  try {
+    var searchParams = new URLSearchParams(window.location.search || "");
+    var ref = searchParams.get("ref") || searchParams.get("code") || searchParams.get("invite") || "";
+
+    if (!ref && window.location.hash) {
+      var hashStr = window.location.hash.replace(/^#/, "");
+      if (hashStr.indexOf("ref=") === 0) {
+        ref = hashStr.slice(4);
+      } else {
+        var hashQuery = hashStr.indexOf("?") >= 0 ? hashStr.slice(hashStr.indexOf("?") + 1) : hashStr;
+        var hashParams = new URLSearchParams(hashQuery);
+        ref = hashParams.get("ref") || hashParams.get("code") || "";
+      }
+    }
+
+    var match = String(ref || "").match(/\d{6}/);
+    return match ? match[0] : "";
+  } catch (e) {
+    return "";
+  }
+}
+
+function autoFillReferralInput() {
+  var refInput = document.getElementById("auth-ref");
+  if (!refInput) return;
+
+  var urlRef = extractRefCodeFromUrl();
+  if (urlRef) {
+    refInput.value = urlRef;
+    try {
+      localStorage.setItem("km7_pending_ref_6d", urlRef);
+    } catch (e) {}
+    return;
+  }
+
+  var currentVal = String(refInput.value || "").trim();
+  if (!currentVal) {
+    try {
+      var savedPending = localStorage.getItem("km7_pending_ref_6d") || "";
+      if (/^\d{6}$/.test(savedPending)) {
+        refInput.value = savedPending;
+      }
+    } catch (e) {}
+  }
+}
+
+function validateMandatoryReferral6d() {
+  var refInput = document.getElementById("auth-ref");
+  var rawCode = refInput ? String(refInput.value || "").trim() : "";
+
+  if (!rawCode) {
+    rawCode = extractRefCodeFromUrl();
+  }
+
+  if (!/^\d{6}$/.test(rawCode)) {
+    var message = "Le code de parrainage à 6 chiffres est obligatoire pour créer un compte.";
+    if (typeof showAuth === "function") {
+      showAuth(message);
+    } else {
+      var msgEl = document.getElementById("auth-msg");
+      if (msgEl) msgEl.textContent = message;
+      alert(message);
+    }
+    if (refInput && typeof refInput.focus === "function") {
+      refInput.focus();
+    }
+    return null;
+  }
+
+  try {
+    localStorage.setItem("km7_bound_referrer_6d", rawCode);
+    localStorage.removeItem("km7_pending_ref_6d");
+  } catch (e) {}
+
+  return rawCode;
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", autoFillReferralInput);
+} else {
+  autoFillReferralInput();
+}
+window.addEventListener("hashchange", autoFillReferralInput);
+
       function registerPlayer() {
         var rawPhone = document.getElementById("auth-phone").value.trim();
         var pass = document.getElementById("auth-pass").value;
