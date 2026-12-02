@@ -1236,6 +1236,7 @@ async function notifyAdminWithdrawal(withdrawalInfo) {
             alert("Erreur lors de l'enregistrement du retrait : " + (error.message || "réessaie"));
             return;
           }
+          await notifyAdminWithdrawal({ player_id: resolvedPlayerId, amount: montant, phone: rawPhone });
 
           const nouveauSolde = soldeActuel - montant;
           S.bal = nouveauSolde;
