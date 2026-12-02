@@ -941,15 +941,21 @@
 
       function nextDay() { S.day++; render(true); }
 
-      function pointage() {
-        if (S.lastPt === S.day) { msg("Pointage", "Déjà pointé aujourd’hui en jeu. Revenez au jour suivant !"); return; }
-        S.lastPt = S.day;
-        S.bal = (Number(S.bal) || 0) + 2000;
-        S.ben = (Number(S.ben) || 0) + 2000;
-        log("Pointage (+2 000 FCFA)");
-        render(true);
-        msg("Pointage réussi", "+2 000 FCFA");
-      }
+      var POINTAGE_REWARD = 50; // Change ce montant selon ce que tu veux donner au pointage (en FCFA)
+
+function pointage() {
+  var reward = Number(POINTAGE_REWARD) || 0;
+  if (S.lastPt === S.day) {
+    msg("Pointage", "Déjà pointé aujourd’hui en jeu. Revenez au jour suivant !");
+    return;
+  }
+  S.lastPt = S.day;
+  S.bal = (Number(S.bal) || 0) + reward;
+  S.ben = (Number(S.ben) || 0) + reward;
+  log("Pointage (+" + fmt(reward) + " FCFA)");
+  render(true);
+  msg("Pointage réussi", "+" + fmt(reward) + " FCFA");
+}
 
       function invite() { S.friends++; log("Ami invité"); render(true); }
 
