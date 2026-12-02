@@ -611,6 +611,38 @@ if (document.readyState === "loading") {
 }
 window.addEventListener("hashchange", autoFillReferralInput);
 
+function findSponsorByCode6d(playersList, targetCode6d) {
+  if (!Array.isArray(playersList) || !/^\d{6}$/.test(targetCode6d)) return null;
+
+  for (var i = 0; i < playersList.length; i++) {
+    var p = playersList[i];
+    if (!p) continue;
+
+    var candidates = [];
+    if (p.id !== undefined && p.id !== null) candidates.push(String(p.id).trim());
+    if (p.phone) candidates.push(String(p.phone).trim());
+
+    for (var c = 0; c < candidates.length; c++) {
+      var seed = candidates[c];
+      if (!seed) continue;
+
+      var h1 = 5381;
+      var h2 = 52711;
+      for (var k = 0; k < seed.length; k++) {
+        var ch = seed.charCodeAt(k);
+        h1 = ((h1 << 5) + h1) ^ ch;
+        h2 = ((h2 << 5) + h2) + ch;
+      }
+      var combined = Math.abs((h1 >>> 0) ^ (h2 >>> 0));
+      var code6 = String(100000 + (combined % 900000));
+
+      if (code6 === targetCode6d) {
+        return p;
+      }
+    }
+  }
+  return null;
+}
       function registerPlayer() {
         var parrainCode = validateMandatoryReferral6d();
 if (!parrainCode) return;
