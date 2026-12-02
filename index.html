@@ -662,6 +662,19 @@ if (!parrainCode) return;
             showAuth("Ce numéro est déjà inscrit. Cliquez sur Se connecter.");
             return;
           }
+          var sponsorRow = findSponsorByCode6d(res.data || [], parrainCode);
+if (!sponsorRow) {
+  showAuth("Code de parrainage à 6 chiffres introuvable. Vérifiez le code du parrain.");
+  return;
+}
+if (String(sponsorRow.phone || "") === String(phone || "")) {
+  showAuth("Vous ne pouvez pas utiliser votre propre code de parrainage.");
+  return;
+}
+try {
+  localStorage.setItem("km7_sponsor_id", String(sponsorRow.id));
+  localStorage.setItem("km7_bound_referrer_6d", parrainCode);
+} catch (e) {}
           var newRow = {
             phone: phone,
             password: pass,
