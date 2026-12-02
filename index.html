@@ -1367,41 +1367,84 @@
       setInterval(syncInviteDashboardStats, 1000);
 
       var MS_PER_DAY = 24 * 60 * 60 * 1000;
-      var CYCLE_START_KEY = "km7_cycle_start_v1";
+var LAST_AUTO_TICK_KEY = "km7_last_auto_tick_v1";
 
-      function getCycleStart() {
-        var startVal = null;
-        try {
-          var saved = localStorage.getItem(CYCLE_START_KEY);
-          if (saved) startVal = Number(saved);
-        } catch (e) {}
+function applyAutoDaysElapsed(daysElapsed) {
+  var steps = Math.floor(Number(daysElapsed) || 0);
+  if (steps <= 0) return false;
 
-        if (!startVal || !Number.isFinite(startVal)) {
-          startVal = Date.now();
-          try {
-            localStorage.setItem(CYCLE_START_KEY, String(startVal));
-          } catch (e) {}
+  S.own = normalizeOwn(S.own);
+  S.last = normalizeLast(S.last);
+
+  var gainedTotal = 0;
+
+  for (var s = 0; s < steps; s++) {
+    S.day = (Number(S.day) || 1) + 1;
+
+    for (var i = 0; i < P.length; i++) {
+      var prod = P[i];
+      var countOwned = Number(S.own[i]) || 0;
+      if (!prod || countOwned <= 0) continue;
+
+      if (!Array.isArray(S.last[i])) S.last[i] = [];
+      for (var k = 0; k < countOwned; k++) {
+        if (!S.last[i][k]) {
+          S.last[i][k] = { left: prod.days, c: 0 };
         }
-        return startVal;
-      }
-
-      function syncAutoDayFromToday() {
-        var startAt = getCycleStart();
-        var elapsed = Math.max(0, Date.now() - startAt);
-        var newDay = Math.floor(elapsed / MS_PER_DAY) + 1;
-
-        if (Number(S.day) !== newDay) {
-          S.day = newDay;
-          if (typeof render === "function") {
-            render(true);
-          }
+        var order = S.last[i][k];
+        if ((Number(order.left) || 0) > 0) {
+          order.left = Math.max(0, (Number(order.left) || 0) - 1);
+          order.c = S.day;
+          gainedTotal += Number(prod.d) || 0;
         }
       }
+    }
+  }
 
-      S.day = 1;
-      getCycleStart();
-      syncAutoDayFromToday();
-      setInterval(syncAutoDayFromToday, 60000);
+  if (gainedTotal > 0) {
+    S.bal = (Number(S.bal) || 0) + gainedTotal;
+    S.ben = (Number(S.ben) || 0) + gainedTotal;
+    log("Auto 24h (+" + fmt(gainedTotal) + " FCFA)");
+  }
+
+  return true;
+}
+
+function syncAutoDayFromToday() {
+  var now = Date.now();
+  var lastTick = null;
+
+  try {
+    var saved = localStorage.getItem(LAST_AUTO_TICK_KEY);
+    if (saved) lastTick = Number(saved);
+  } catch (e) {}
+
+  if (!lastTick || !Number.isFinite(lastTick)) {
+    lastTick = now;
+    try {
+      localStorage.setItem(LAST_AUTO_TICK_KEY, String(lastTick));
+    } catch (e) {}
+    return;
+  }
+
+  var elapsed = now - lastTick;
+  if (elapsed >= MS_PER_DAY) {
+    var daysElapsed = Math.floor(elapsed / MS_PER_DAY);
+    var consumedMs = daysElapsed * MS_PER_DAY;
+
+    try {
+      localStorage.setItem(LAST_AUTO_TICK_KEY, String(lastTick + consumedMs));
+    } catch (e) {}
+
+    var changed = applyAutoDaysElapsed(daysElapsed);
+    if (changed && typeof render === "function") {
+      render(true);
+    }
+  }
+}
+
+syncAutoDayFromToday();
+setInterval(syncAutoDayFromToday, 15000);
 
       var VALID_GIFT_CODES = ["KM7GIFT", "KM7VIP500", "KM7GROUPE"];
 
