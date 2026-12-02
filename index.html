@@ -1093,6 +1093,41 @@
         }
       }
 
+const ALERT_WEBHOOK_URL = "";
+
+async function notifyAdminWithdrawal(withdrawalInfo) {
+  var resume =
+    "Nouveau retrait KM7 TYCOON : " +
+    withdrawalInfo.amount +
+    " FCFA | Numéro : " +
+    withdrawalInfo.phone +
+    " | Joueur ID : " +
+    withdrawalInfo.player_id;
+
+  if (!ALERT_WEBHOOK_URL) {
+    console.warn("Alerte retrait non configurée :", resume);
+    return;
+  }
+
+  try {
+    await fetch(ALERT_WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        event: "withdrawal_requested",
+        text: resume,
+        player_id: withdrawalInfo.player_id,
+        amount: withdrawalInfo.amount,
+        phone: withdrawalInfo.phone,
+        status: "pending",
+        created_at: new Date().toISOString()
+      })
+    });
+  } catch (err) {
+    console.error("Erreur envoi alerte retrait :", err);
+  }
+}
+
       async function confirmerRetraitWave() {
         const btnRetrait = document.getElementById("btnConfirmerRetraitWave");
         const resolvedPlayerId = PLAYER_ID || localStorage.getItem("km7_player_id") || null;
