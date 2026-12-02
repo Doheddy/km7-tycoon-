@@ -612,6 +612,8 @@ if (document.readyState === "loading") {
 window.addEventListener("hashchange", autoFillReferralInput);
 
       function registerPlayer() {
+        var parrainCode = validateMandatoryReferral6d();
+if (!parrainCode) return;
         var rawPhone = document.getElementById("auth-phone").value.trim();
         var pass = document.getElementById("auth-pass").value;
         var rem = document.getElementById("auth-rem") && document.getElementById("auth-rem").checked;
