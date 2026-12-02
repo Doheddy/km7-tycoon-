@@ -88,9 +88,9 @@
           <input id="auth-pass" type="password" placeholder="Mot de passe" style="border:none;outline:none;font-size:16px;width:100%" />
         </div>
         <div style="background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:10px;display:flex;align-items:center;gap:8px;border:1px solid #ddd;">
-  <span>🔗</span>
-  <input id="auth-ref" type="tel" inputmode="numeric" maxlength="6" pattern="\d{6}" placeholder="Code de parrainage (6 chiffres obligatoire)" style="border:none;outline:none;width:100%;font-size:14px;" />
-</div>
+          <span>🔗</span>
+          <input id="auth-ref" type="tel" inputmode="numeric" maxlength="6" pattern="\d{6}" placeholder="Code de parrainage (6 chiffres obligatoire)" style="border:none;outline:none;width:100%;font-size:14px;" />
+        </div>
         <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#444;margin-bottom:22px">
           <label style="display:flex;align-items:center;gap:6px">
             <input id="auth-rem" type="checkbox" checked />
@@ -173,50 +173,50 @@
       </div>
 
       <div class="pg" id="p-inv">
-  <div class="card" style="background:linear-gradient(135deg,#0f62fe,#0043ce);color:#fff;border-radius:16px;padding:16px;margin-bottom:14px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <span style="font-weight:700;font-size:15px;">Inviter &amp; Équipe</span>
-      <span style="background:rgba(255,255,255,0.2);padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;">● LIVE</span>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-      <div style="background:rgba(255,255,255,0.14);border-radius:12px;padding:12px;text-align:center;">
-        <div id="invStatTotal" style="font-size:20px;font-weight:800;">0</div>
-        <div style="font-size:12px;opacity:0.92;">Équipe totale</div>
-      </div>
-      <div style="background:rgba(255,255,255,0.14);border-radius:12px;padding:12px;text-align:center;">
-        <div id="invStatActifs" style="font-size:20px;font-weight:800;">0</div>
-        <div style="font-size:12px;opacity:0.92;">Membres actifs</div>
-      </div>
-      <div style="background:rgba(255,255,255,0.14);border-radius:12px;padding:12px;text-align:center;">
-        <div id="invStatComm" style="font-size:20px;font-weight:800;">0</div>
-        <div style="font-size:12px;opacity:0.92;">Commissions (FCFA)</div>
-      </div>
-      <div style="background:rgba(255,255,255,0.14);border-radius:12px;padding:12px;text-align:center;">
-        <div id="invStatInvest" style="font-size:20px;font-weight:800;">0</div>
-        <div style="font-size:12px;opacity:0.92;">Investissement total</div>
-      </div>
-    </div>
-  </div>
+        <div class="card" style="background:linear-gradient(135deg,#0f62fe,#0043ce);color:#fff;border-radius:16px;padding:16px;margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <span style="font-weight:700;font-size:15px;">Inviter &amp; Équipe</span>
+            <span style="background:rgba(255,255,255,0.2);padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;">● LIVE</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div style="background:rgba(255,255,255,0.14);border-radius:12px;padding:12px;text-align:center;">
+              <div id="invStatTotal" style="font-size:20px;font-weight:800;">0</div>
+              <div style="font-size:12px;opacity:0.92;">Équipe totale</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.14);border-radius:12px;padding:12px;text-align:center;">
+              <div id="invStatActifs" style="font-size:20px;font-weight:800;">0</div>
+              <div style="font-size:12px;opacity:0.92;">Membres actifs</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.14);border-radius:12px;padding:12px;text-align:center;">
+              <div id="invStatComm" style="font-size:20px;font-weight:800;">0</div>
+              <div style="font-size:12px;opacity:0.92;">Commissions (FCFA)</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.14);border-radius:12px;padding:12px;text-align:center;">
+              <div id="invStatInvest" style="font-size:20px;font-weight:800;">0</div>
+              <div style="font-size:12px;opacity:0.92;">Investissement total</div>
+            </div>
+          </div>
+        </div>
 
-  <div class="card" style="border-radius:16px;padding:16px;">
-    <h3 style="margin:0 0 8px;font-size:15px;">Mon lien d'invitation</h3>
-    <p class="small" style="margin:0 0 10px;">Amis inscrits via ton lien : <b id="fr2">0</b></p>
-    <input id="refLinkBox" readonly style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px dashed #0f62fe;border-radius:10px;background:#f4f8ff;font-size:13px;margin-bottom:10px;">
-    <button type="button" class="b" style="width:100%;margin-bottom:14px;" onclick="if(typeof copyRefLink==='function')copyRefLink()">COPIER LE LIEN</button>
+        <div class="card" style="border-radius:16px;padding:16px;">
+          <h3 style="margin:0 0 8px;font-size:15px;">Mon lien d'invitation</h3>
+          <p class="small" style="margin:0 0 10px;">Amis inscrits via ton lien : <b id="fr2">0</b></p>
+          <input id="refLinkBox" readonly style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px dashed #0f62fe;border-radius:10px;background:#f4f8ff;font-size:13px;margin-bottom:10px;">
+          <button type="button" class="b" style="width:100%;margin-bottom:14px;" onclick="if(typeof copyRefLink==='function')copyRefLink()">COPIER LE LIEN</button>
 
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-      <div>
-        <div style="font-size:11px;font-weight:700;letter-spacing:0.5px;color:#64748b;">CODE DE PARRAINAGE</div>
-        <div id="myRefCode" style="font-size:18px;font-weight:800;letter-spacing:2px;color:#0f172a;margin-top:2px;">---</div>
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <div>
+              <div style="font-size:11px;font-weight:700;letter-spacing:0.5px;color:#64748b;">CODE DE PARRAINAGE</div>
+              <div id="myRefCode" style="font-size:18px;font-weight:800;letter-spacing:2px;color:#0f172a;margin-top:2px;">---</div>
+            </div>
+            <button type="button" class="b alt" style="padding:8px 14px;" onclick="if(typeof copyRefCode==='function')copyRefCode()">Copier</button>
+          </div>
+
+          <div class="btns" style="display:flex;gap:10px;">
+            <button type="button" class="b" style="flex:1;background:#25D366;border-color:#25D366;" onclick="if(typeof shareWhatsApp==='function')shareWhatsApp()">WhatsApp</button>
+          </div>
+        </div>
       </div>
-      <button type="button" class="b alt" style="padding:8px 14px;" onclick="if(typeof copyRefCode==='function')copyRefCode()">Copier</button>
-    </div>
-
-    <div class="btns" style="display:flex;gap:10px;">
-      <button type="button" class="b" style="flex:1;background:#25D366;border-color:#25D366;" onclick="if(typeof shareWhatsApp==='function')shareWhatsApp()">WhatsApp</button>
-    </div>
-  </div>
-</div>
 
       <div class="pg" id="p-team">
         <div class="card">
@@ -268,20 +268,20 @@
     </div>
 
     <div class="ov" id="m-code">
-  <div class="box">
-    <h2>Code Cadeau</h2>
-    <p style="font-size:13px;color:#555;margin:0 0 10px 0;">
-      Rejoins notre chaîne WhatsApp pour récupérer un code cadeau mystère et tenter de décrocher un bonus surprise (1 utilisation par joueur).
-    </p>
-    <a href="https://whatsapp.com/channel/0029Vb9qkJkAO7RJxzqBTa2d" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;background:#25D366;color:#ffffff;font-weight:bold;text-decoration:none;padding:10px 12px;border-radius:8px;margin-bottom:12px;">
-      Rejoindre la chaîne WhatsApp
-    </a>
-    <label for="codeIn">Entrez votre code cadeau</label>
-    <input id="codeIn" placeholder="Ex : KM7..." />
-    <button class="b" style="width:100%" onclick="useCode()">Valider</button>
-    <button class="b alt" style="width:100%;margin-top:8px" onclick="closeM()">Fermer</button>
-  </div>
-</div>
+      <div class="box">
+        <h2>Code Cadeau</h2>
+        <p style="font-size:13px;color:#555;margin:0 0 10px 0;">
+          Rejoins notre chaîne WhatsApp pour récupérer un code cadeau mystère et tenter de décrocher un bonus surprise (1 utilisation par joueur).
+        </p>
+        <a href="https://whatsapp.com/channel/0029Vb9qkJkAO7RJxzqBTa2d" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;background:#25D366;color:#ffffff;font-weight:bold;text-decoration:none;padding:10px 12px;border-radius:8px;margin-bottom:12px;">
+          Rejoindre la chaîne WhatsApp
+        </a>
+        <label for="codeIn">Entrez votre code cadeau</label>
+        <input id="codeIn" placeholder="Ex : KM7..." />
+        <button class="b" style="width:100%" onclick="useCode()">Valider</button>
+        <button class="b alt" style="width:100%;margin-top:8px" onclick="closeM()">Fermer</button>
+      </div>
+    </div>
 
     <div class="ov" id="m-ret">
       <div id="retrait-wave-box" style="background:#ffffff;color:#111827;border-radius:16px;padding:18px;max-width:420px;width:100%;margin:auto;font-family:system-ui,-apple-system,sans-serif;">
@@ -315,81 +315,20 @@
         if (PLAYER_ID) localStorage.setItem("km7_player_id", PLAYER_ID);
       } catch (e) {}
 
-      // Les 6 produits électroménagers (dépose tes photos dans img/p1.jpg à img/p6.jpg)
       var P = [
-        {
-          n: 1,
-          name: "Robot pâtissier",
-          price: 3000,
-          d: 500,
-          days: 30,
-          tot: 15000,
-          quota: 1,
-          img: "p1.jpg.JPG",
-          badge: "🍰"
-        },
-        {
-          n: 2,
-          name: "Blender Bosch",
-          price: 6000,
-          d: 1000,
-          days: 60,
-          tot: 60000,
-          quota: 2,
-          img: "p2.jpg.JPG",
-          badge: "🥤"
-        },
-        {
-          n: 3,
-          name: "Réchaud double",
-          price: 15000,
-          d: 1500,
-          days: 180,
-          tot: 270000,
-          quota: 2,
-          img: "p3.jpg.JPG",
-          badge: "🔥"
-        },
-        {
-          n: 4,
-          name: "Plaque de cuisson",
-          price: 32000,
-          d: 2000,
-          days: 180,
-          tot: 360000,
-          quota: 2,
-          img: "p4.jpg.JPG",
-          badge: "🍳"
-        },
-        {
-          n: 5,
-          name: "Réchaud électrique",
-          price: 70000,
-          d: 3840,
-          days: 180,
-          tot: 691200,
-          quota: 2,
-          img: "p5.jpg.JPG",
-          badge: "⚡"
-        },
-        {
-          n: 6,
-          name: "Friteuse sans huile Air",
-          price: 150000,
-          d: 8280,
-          days: 180,
-          tot: 1490400,
-          quota: 2,
-          img: "p6.jpg.JPG",
-          badge: "🍟"
-        }
+        { n: 1, name: "Robot pâtissier", price: 3000, d: 500, days: 30, tot: 15000, quota: 1, img: "p1.jpg.JPG", badge: "🍰" },
+        { n: 2, name: "Blender Bosch", price: 6000, d: 1000, days: 60, tot: 60000, quota: 2, img: "p2.jpg.JPG", badge: "🥤" },
+        { n: 3, name: "Réchaud double", price: 15000, d: 1500, days: 180, tot: 270000, quota: 2, img: "p3.jpg.JPG", badge: "🔥" },
+        { n: 4, name: "Plaque de cuisson", price: 32000, d: 2000, days: 180, tot: 360000, quota: 2, img: "p4.jpg.JPG", badge: "🍳" },
+        { n: 5, name: "Réchaud électrique", price: 70000, d: 3840, days: 180, tot: 691200, quota: 2, img: "p5.jpg.JPG", badge: "⚡" },
+        { n: 6, name: "Friteuse sans huile Air", price: 150000, d: 8280, days: 180, tot: 1490400, quota: 2, img: "p6.jpg.JPG", badge: "🍟" }
       ];
 
       var M = [
-  { lv: 1, need: 30,  r: 500  },
-  { lv: 2, need: 50,  r: 700  },
-  { lv: 3, need: 100, r: 1200 }
-];
+        { lv: 1, need: 30,  r: 500  },
+        { lv: 2, need: 50,  r: 700  },
+        { lv: 3, need: 100, r: 1200 }
+      ];
 
       function makeZeroArr(val) {
         return P.map(function() { return typeof val === "function" ? val() : val; });
@@ -526,126 +465,129 @@
         if (el) el.style.display = "none";
       }
 
-function extractRefCodeFromUrl() {
-  try {
-    var searchParams = new URLSearchParams(window.location.search || "");
-    var ref = searchParams.get("ref") || searchParams.get("code") || searchParams.get("invite") || "";
+      function extractRefCodeFromUrl() {
+        try {
+          var searchParams = new URLSearchParams(window.location.search || "");
+          var ref = searchParams.get("ref") || searchParams.get("code") || searchParams.get("invite") || "";
 
-    if (!ref && window.location.hash) {
-      var hashStr = window.location.hash.replace(/^#/, "");
-      if (hashStr.indexOf("ref=") === 0) {
-        ref = hashStr.slice(4);
+          if (!ref && window.location.hash) {
+            var hashStr = window.location.hash.replace(/^#/, "");
+            if (hashStr.indexOf("ref=") === 0) {
+              ref = hashStr.slice(4);
+            } else {
+              var hashQuery = hashStr.indexOf("?") >= 0 ? hashStr.slice(hashStr.indexOf("?") + 1) : hashStr;
+              var hashParams = new URLSearchParams(hashQuery);
+              ref = hashParams.get("ref") || hashParams.get("code") || "";
+            }
+          }
+
+          var match = String(ref || "").match(/\d{6}/);
+          return match ? match[0] : "";
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function autoFillReferralInput() {
+        var refInput = document.getElementById("auth-ref");
+        if (!refInput) return;
+
+        var urlRef = extractRefCodeFromUrl();
+        if (urlRef) {
+          refInput.value = urlRef;
+          try {
+            localStorage.setItem("km7_pending_ref_6d", urlRef);
+          } catch (e) {}
+          return;
+        }
+
+        var currentVal = String(refInput.value || "").trim();
+        if (!currentVal) {
+          try {
+            var savedPending = localStorage.getItem("km7_pending_ref_6d") || "";
+            if (/^\d{6}$/.test(savedPending)) {
+              refInput.value = savedPending;
+            }
+          } catch (e) {}
+        }
+      }
+
+      function validateMandatoryReferral6d() {
+        var refInput = document.getElementById("auth-ref");
+        var rawCode = refInput ? String(refInput.value || "").trim() : "";
+
+        if (!rawCode) {
+          rawCode = extractRefCodeFromUrl();
+        }
+
+        if (!/^\d{6}$/.test(rawCode)) {
+          var message = "Le code de parrainage à 6 chiffres est obligatoire pour créer un compte.";
+          if (typeof showAuth === "function") {
+            showAuth(message);
+          } else {
+            var msgEl = document.getElementById("auth-msg");
+            if (msgEl) msgEl.textContent = message;
+            alert(message);
+          }
+          if (refInput && typeof refInput.focus === "function") {
+            refInput.focus();
+          }
+          return null;
+        }
+
+        try {
+          localStorage.setItem("km7_bound_referrer_6d", rawCode);
+          localStorage.removeItem("km7_pending_ref_6d");
+        } catch (e) {}
+
+        return rawCode;
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", autoFillReferralInput);
       } else {
-        var hashQuery = hashStr.indexOf("?") >= 0 ? hashStr.slice(hashStr.indexOf("?") + 1) : hashStr;
-        var hashParams = new URLSearchParams(hashQuery);
-        ref = hashParams.get("ref") || hashParams.get("code") || "";
+        autoFillReferralInput();
       }
-    }
+      window.addEventListener("hashchange", autoFillReferralInput);
 
-    var match = String(ref || "").match(/\d{6}/);
-    return match ? match[0] : "";
-  } catch (e) {
-    return "";
-  }
-}
-
-function autoFillReferralInput() {
-  var refInput = document.getElementById("auth-ref");
-  if (!refInput) return;
-
-  var urlRef = extractRefCodeFromUrl();
-  if (urlRef) {
-    refInput.value = urlRef;
-    try {
-      localStorage.setItem("km7_pending_ref_6d", urlRef);
-    } catch (e) {}
-    return;
-  }
-
-  var currentVal = String(refInput.value || "").trim();
-  if (!currentVal) {
-    try {
-      var savedPending = localStorage.getItem("km7_pending_ref_6d") || "";
-      if (/^\d{6}$/.test(savedPending)) {
-        refInput.value = savedPending;
+      function computeCode6dFromSeed(seed) {
+        var s = String(seed || "").trim();
+        if (!s) return "";
+        var h1 = 5381;
+        var h2 = 52711;
+        for (var k = 0; k < s.length; k++) {
+          var ch = s.charCodeAt(k);
+          h1 = ((h1 << 5) + h1) ^ ch;
+          h2 = ((h2 << 5) + h2) + ch;
+        }
+        var combined = Math.abs((h1 >>> 0) ^ (h2 >>> 0));
+        return String(100000 + (combined % 900000));
       }
-    } catch (e) {}
-  }
-}
 
-function validateMandatoryReferral6d() {
-  var refInput = document.getElementById("auth-ref");
-  var rawCode = refInput ? String(refInput.value || "").trim() : "";
+      function findSponsorByCode6d(playersList, targetCode6d) {
+        if (!Array.isArray(playersList) || !/^\d{6}$/.test(targetCode6d)) return null;
 
-  if (!rawCode) {
-    rawCode = extractRefCodeFromUrl();
-  }
+        for (var i = 0; i < playersList.length; i++) {
+          var p = playersList[i];
+          if (!p) continue;
 
-  if (!/^\d{6}$/.test(rawCode)) {
-    var message = "Le code de parrainage à 6 chiffres est obligatoire pour créer un compte.";
-    if (typeof showAuth === "function") {
-      showAuth(message);
-    } else {
-      var msgEl = document.getElementById("auth-msg");
-      if (msgEl) msgEl.textContent = message;
-      alert(message);
-    }
-    if (refInput && typeof refInput.focus === "function") {
-      refInput.focus();
-    }
-    return null;
-  }
+          var candidates = [];
+          if (p.id !== undefined && p.id !== null) candidates.push(String(p.id).trim());
+          if (p.phone) candidates.push(String(p.phone).trim());
 
-  try {
-    localStorage.setItem("km7_bound_referrer_6d", rawCode);
-    localStorage.removeItem("km7_pending_ref_6d");
-  } catch (e) {}
-
-  return rawCode;
-}
-
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", autoFillReferralInput);
-} else {
-  autoFillReferralInput();
-}
-window.addEventListener("hashchange", autoFillReferralInput);
-
-function findSponsorByCode6d(playersList, targetCode6d) {
-  if (!Array.isArray(playersList) || !/^\d{6}$/.test(targetCode6d)) return null;
-
-  for (var i = 0; i < playersList.length; i++) {
-    var p = playersList[i];
-    if (!p) continue;
-
-    var candidates = [];
-    if (p.id !== undefined && p.id !== null) candidates.push(String(p.id).trim());
-    if (p.phone) candidates.push(String(p.phone).trim());
-
-    for (var c = 0; c < candidates.length; c++) {
-      var seed = candidates[c];
-      if (!seed) continue;
-
-      var h1 = 5381;
-      var h2 = 52711;
-      for (var k = 0; k < seed.length; k++) {
-        var ch = seed.charCodeAt(k);
-        h1 = ((h1 << 5) + h1) ^ ch;
-        h2 = ((h2 << 5) + h2) + ch;
+          for (var c = 0; c < candidates.length; c++) {
+            if (computeCode6dFromSeed(candidates[c]) === targetCode6d) {
+              return p;
+            }
+          }
+        }
+        return null;
       }
-      var combined = Math.abs((h1 >>> 0) ^ (h2 >>> 0));
-      var code6 = String(100000 + (combined % 900000));
 
-      if (code6 === targetCode6d) {
-        return p;
-      }
-    }
-  }
-  return null;
-}
       function registerPlayer() {
         var parrainCode = validateMandatoryReferral6d();
-if (!parrainCode) return;
+        if (!parrainCode) return;
+
         var rawPhone = document.getElementById("auth-phone").value.trim();
         var pass = document.getElementById("auth-pass").value;
         var rem = document.getElementById("auth-rem") && document.getElementById("auth-rem").checked;
@@ -653,28 +595,37 @@ if (!parrainCode) return;
         if (!digits || digits.length < 8) { showAuth("Entrez un numéro +225 valide."); return; }
         if (!pass || pass.length < 4) { showAuth("Mot de passe : 4 caractères minimum."); return; }
         if (!sb) { showAuth("Connexion base indisponible."); return; }
+
         var phone = normPhone(digits);
         showAuth("Inscription en cours...");
 
-        sb.from("players").select("*").eq("phone", phone).then(function(res) {
+        sb.from("players").select("*").then(function(res) {
           if (res.error) { showAuth("Erreur : " + res.error.message); return; }
-          if (res.data && res.data.length > 0) {
+          var allPlayers = Array.isArray(res.data) ? res.data : [];
+
+          var alreadyExists = allPlayers.some(function(row) {
+            return String(row.phone || "") === String(phone);
+          });
+          if (alreadyExists) {
             showAuth("Ce numéro est déjà inscrit. Cliquez sur Se connecter.");
             return;
           }
-          var sponsorRow = findSponsorByCode6d(res.data || [], parrainCode);
-if (!sponsorRow) {
-  showAuth("Code de parrainage à 6 chiffres introuvable. Vérifiez le code du parrain.");
-  return;
-}
-if (String(sponsorRow.phone || "") === String(phone || "")) {
-  showAuth("Vous ne pouvez pas utiliser votre propre code de parrainage.");
-  return;
-}
-try {
-  localStorage.setItem("km7_sponsor_id", String(sponsorRow.id));
-  localStorage.setItem("km7_bound_referrer_6d", parrainCode);
-} catch (e) {}
+
+          var sponsorRow = findSponsorByCode6d(allPlayers, parrainCode);
+          if (!sponsorRow) {
+            showAuth("Code de parrainage à 6 chiffres introuvable. Vérifiez le code du parrain.");
+            return;
+          }
+          if (String(sponsorRow.phone || "") === String(phone || "")) {
+            showAuth("Vous ne pouvez pas utiliser votre propre code de parrainage.");
+            return;
+          }
+
+          try {
+            localStorage.setItem("km7_sponsor_id", String(sponsorRow.id));
+            localStorage.setItem("km7_bound_referrer_6d", parrainCode);
+          } catch (e) {}
+
           var newRow = {
             phone: phone,
             password: pass,
@@ -686,6 +637,7 @@ try {
             hist: [],
             updated_at: new Date().toISOString()
           };
+
           sb.from("players").insert(newRow).select().then(function(ins) {
             if (ins.error || !ins.data || !ins.data[0]) {
               showAuth("Erreur inscription : " + (ins.error ? ins.error.message : "réessayez"));
@@ -696,33 +648,31 @@ try {
             }
             applyPlayerRow(ins.data[0]);
             hideAuth();
-           var refId = null;
-try {
-  refId = (typeof sponsorRow !== "undefined" && sponsorRow && sponsorRow.id)
-    ? sponsorRow.id
-    : localStorage.getItem("km7_sponsor_id");
-} catch (e) {}
 
-if (refId && typeof sb !== "undefined" && sb) {
-  sb.from("players")
-    .select("friends")
-    .eq("id", refId)
-    .maybeSingle()
-    .then(function(r) {
-      if (r && r.data) {
-        var currentFriends = Number(r.data.friends) || 0;
-        var nextFriends = currentFriends + 1;
-        sb.from("players")
-          .update({ friends: nextFriends })
-          .eq("id", refId)
-          .then(function() {
-            try {
-              localStorage.setItem("km7_last_sponsored_id", String(refId));
-        } catch (e) {}
-      });
-  });
-}
-
+            var refId = sponsorRow.id;
+            if (refId && typeof sb !== "undefined" && sb) {
+              sb.from("players")
+                .select("friends")
+                .eq("id", refId)
+                .maybeSingle()
+                .then(function(r) {
+                  if (r && r.data) {
+                    var currentFriends = Number(r.data.friends) || 0;
+                    var nextFriends = currentFriends + 1;
+                    sb.from("players")
+                      .update({ friends: nextFriends })
+                      .eq("id", refId)
+                      .then(function() {
+                        try {
+                          localStorage.setItem("km7_last_sponsored_id", String(refId));
+                        } catch (e) {}
+                      });
+                  }
+                });
+            }
+          });
+        });
+      }
 
       function loginPlayer() {
         var rawPhone = document.getElementById("auth-phone").value.trim();
@@ -1005,13 +955,13 @@ if (refId && typeof sb !== "undefined" && sb) {
 
       function claim(l) {
         var totalProduitsAchetes = Array.isArray(S.own)
-  ? S.own.reduce(function(acc, val) { return acc + (Number(val) || 0); }, 0)
-  : 0;
+          ? S.own.reduce(function(acc, val) { return acc + (Number(val) || 0); }, 0)
+          : 0;
 
-if (totalProduitsAchetes <= 0) {
-  alert("Vous devez d'abord faire un achat avant de pouvoir bénéficier de cette récompense.");
-  return;
-}
+        if (totalProduitsAchetes <= 0) {
+          alert("Vous devez d'abord faire un achat avant de pouvoir bénéficier de cette récompense.");
+          return;
+        }
         var m = M[l - 1];
         if (!m || S.friends < m.need || S.mdone.indexOf(l) > -1) return;
         S.mdone.push(l);
@@ -1082,9 +1032,9 @@ if (totalProduitsAchetes <= 0) {
         const montant = Number(rawMontant.replace(/\s+/g, "").replace(",", "."));
 
         if (!Number.isFinite(montant) || montant < 3000) {
-  alert("Le dépôt minimum est de 3 000 FCFA.");
-  return;
-}
+          alert("Le dépôt minimum est de 3 000 FCFA.");
+          return;
+        }
 
         if (reseauDepotChoisi !== "Wave") {
           selectionnerReseauWave();
@@ -1162,14 +1112,14 @@ if (totalProduitsAchetes <= 0) {
           return;
         }
 
-var totalProduitsAchetes = Array.isArray(S.own)
-  ? S.own.reduce(function(acc, val) { return acc + (Number(val) || 0); }, 0)
-  : 0;
+        var totalProduitsAchetes = Array.isArray(S.own)
+          ? S.own.reduce(function(acc, val) { return acc + (Number(val) || 0); }, 0)
+          : 0;
 
-if (totalProduitsAchetes <= 0) {
-  alert("Vous devez acheter au moins un produit avant d'effectuer un retrait.");
-  return;
-}
+        if (totalProduitsAchetes <= 0) {
+          alert("Vous devez acheter au moins un produit avant d'effectuer un retrait.");
+          return;
+        }
         if (!cleanPhone || cleanPhone.length < 8) {
           alert("Entre un numéro valide pour recevoir le retrait.");
           return;
@@ -1250,11 +1200,35 @@ if (totalProduitsAchetes <= 0) {
         }
       }
 
+      function getMyReferralCode() {
+        var uniqueSeed = String(
+          (typeof PLAYER_ID !== "undefined" && PLAYER_ID) ||
+          localStorage.getItem("km7_player_id") ||
+          (typeof S !== "undefined" && S && S.phone) ||
+          localStorage.getItem("km7_phone") ||
+          ""
+        ).trim();
+
+        var savedSeed = localStorage.getItem("km7_ref_seed_6d");
+        var savedCode = localStorage.getItem("km7_ref_code_6d");
+        if (savedCode && /^\d{6}$/.test(savedCode) && savedSeed === uniqueSeed && uniqueSeed !== "") {
+          return savedCode;
+        }
+
+        var source = uniqueSeed || ("KM7-" + Date.now() + "-" + Math.random());
+        var code6 = computeCode6dFromSeed(source) || String(100000 + Math.floor(Math.random() * 900000));
+
+        if (uniqueSeed !== "") {
+          localStorage.setItem("km7_ref_seed_6d", uniqueSeed);
+          localStorage.setItem("km7_ref_code_6d", code6);
+        }
+        return code6;
+      }
+
       function getInviteUrl() {
         var base = window.location.origin + window.location.pathname;
-        return (typeof PLAYER_ID !== "undefined" && PLAYER_ID)
-          ? (base + "?ref=" + encodeURIComponent(PLAYER_ID))
-          : base;
+        var code6 = getMyReferralCode();
+        return code6 ? (base + "?ref=" + encodeURIComponent(code6)) : base;
       }
 
       function shareInvite(platform) {
@@ -1305,125 +1279,92 @@ if (totalProduitsAchetes <= 0) {
       }
 
       setInterval(syncInviteLinkBox, 1000);
-      
-    function getMyReferralCode() {
-  var uniqueSeed = String(
-    (typeof PLAYER_ID !== "undefined" && PLAYER_ID) ||
-    localStorage.getItem("km7_player_id") ||
-    (typeof S !== "undefined" && S && S.phone) ||
-    localStorage.getItem("km7_phone") ||
-    ""
-  ).trim();
 
-  var savedSeed = localStorage.getItem("km7_ref_seed_6d");
-  var savedCode = localStorage.getItem("km7_ref_code_6d");
-  if (savedCode && /^\d{6}$/.test(savedCode) && savedSeed === uniqueSeed && uniqueSeed !== "") {
-    return savedCode;
-  }
-
-  var source = uniqueSeed || ("KM7-" + Date.now() + "-" + Math.random());
-  var h1 = 5381;
-  var h2 = 52711;
-  for (var i = 0; i < source.length; i++) {
-    var ch = source.charCodeAt(i);
-    h1 = ((h1 << 5) + h1) ^ ch;
-    h2 = ((h2 << 5) + h2) + ch;
-  }
-  var combined = Math.abs((h1 >>> 0) ^ (h2 >>> 0));
-  var code6 = String(100000 + (combined % 900000));
-
-  if (uniqueSeed !== "") {
-    localStorage.setItem("km7_ref_seed_6d", uniqueSeed);
-    localStorage.setItem("km7_ref_code_6d", code6);
-  }
-  return code6;
-}
-
-function copyTextSafe(text, titre, message) {
-  var val = String(text || "");
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(val).catch(function() {});
-  }
-  var temp = document.createElement("textarea");
-  temp.value = val;
-  temp.setAttribute("readonly", "");
-  temp.style.position = "fixed";
-  temp.style.opacity = "0";
-  document.body.appendChild(temp);
-  temp.select();
-  try {
-    document.execCommand("copy");
-  } catch (e) {}
-  document.body.removeChild(temp);
-  if (typeof msg === "function") {
-    msg(titre, message);
-  } else {
-    alert(message);
-  }
-}
-
-function copyRefCode() {
-  var code = getMyReferralCode();
-  copyTextSafe(code, "Code copié", "Ton code de parrainage (" + code + ") a été copié !");
-}
-
-function copyRefLink() {
-  var box = document.getElementById("refLinkBox");
-  var link = (box && box.value) || (typeof getInviteUrl === "function" ? getInviteUrl() : window.location.href);
-  copyTextSafe(link, "Lien copié", "Ton lien d'invitation a été copié !");
-}
-
-function shareWhatsApp() {
-  var code = getMyReferralCode();
-  var box = document.getElementById("refLinkBox");
-  var link = (box && box.value) || (typeof getInviteUrl === "function" ? getInviteUrl() : window.location.href);
-  var texte = "Rejoins KM7 TYCOON et commence à gagner dès aujourd'hui ! Code parrainage : " + code + " | Mon lien : " + link;
-  var urlWa = "https://api.whatsapp.com/send?text=" + encodeURIComponent(texte);
-  window.open(urlWa, "_blank");
-}
-
-function syncInviteDashboardStats() {
-  var codeEl = document.getElementById("myRefCode");
-  if (codeEl) {
-    codeEl.textContent = getMyReferralCode();
-  }
-
-  var totalAmis = Number((typeof S !== "undefined" && S && S.friends) || 0);
-  if (!Number.isFinite(totalAmis) || totalAmis < 0) totalAmis = 0;
-
-  var actifsCount = totalAmis;
-
-  var commissionsTotal = 0;
-  if (typeof M !== "undefined" && Array.isArray(M)) {
-    for (var i = 0; i < M.length; i++) {
-      var done = Array.isArray(S && S.mdone) && S.mdone.indexOf(M[i].lv) !== -1;
-      if (done || totalAmis >= Number(M[i].need || 0)) {
-        commissionsTotal += Number(M[i].r || 0);
+      function copyTextSafe(text, titre, message) {
+        var val = String(text || "");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).catch(function() {});
+        }
+        var temp = document.createElement("textarea");
+        temp.value = val;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand("copy");
+        } catch (e) {}
+        document.body.removeChild(temp);
+        if (typeof msg === "function") {
+          msg(titre, message);
+        } else {
+          alert(message);
+        }
       }
-    }
-  }
 
-  var investTotal = 0;
-  if (typeof S !== "undefined" && S && Array.isArray(S.own) && typeof P !== "undefined" && Array.isArray(P)) {
-    for (var j = 0; j < P.length; j++) {
-      var qty = Number(S.own[j] || 0);
-      var price = Number((P[j] && P[j].price) || 0);
-      if (qty > 0 && price > 0) investTotal += qty * price;
-    }
-  }
+      function copyRefCode() {
+        var code = getMyReferralCode();
+        copyTextSafe(code, "Code copié", "Ton code de parrainage (" + code + ") a été copié !");
+      }
 
-  var elTotal = document.getElementById("invStatTotal");
-  var elActifs = document.getElementById("invStatActifs");
-  var elComm = document.getElementById("invStatComm");
-  var elInvest = document.getElementById("invStatInvest");
+      function copyRefLink() {
+        var box = document.getElementById("refLinkBox");
+        var link = (box && box.value) || (typeof getInviteUrl === "function" ? getInviteUrl() : window.location.href);
+        copyTextSafe(link, "Lien copié", "Ton lien d'invitation a été copié !");
+      }
 
-  if (elTotal) elTotal.textContent = totalAmis;
-  if (elActifs) elActifs.textContent = actifsCount;
-  if (elComm) elComm.textContent = commissionsTotal;
-  if (elInvest) elInvest.textContent = investTotal;
-}
+      function shareWhatsApp() {
+        var code = getMyReferralCode();
+        var box = document.getElementById("refLinkBox");
+        var link = (box && box.value) || (typeof getInviteUrl === "function" ? getInviteUrl() : window.location.href);
+        var texte = "Rejoins KM7 TYCOON et commence à gagner dès aujourd'hui ! Code parrainage : " + code + " | Mon lien : " + link;
+        var urlWa = "https://api.whatsapp.com/send?text=" + encodeURIComponent(texte);
+        window.open(urlWa, "_blank");
+      }
 
-setInterval(syncInviteDashboardStats, 1000);
+      function syncInviteDashboardStats() {
+        var codeEl = document.getElementById("myRefCode");
+        if (codeEl) {
+          codeEl.textContent = getMyReferralCode();
+        }
+
+        var totalAmis = Number((typeof S !== "undefined" && S && S.friends) || 0);
+        if (!Number.isFinite(totalAmis) || totalAmis < 0) totalAmis = 0;
+
+        var actifsCount = totalAmis;
+
+        var commissionsTotal = 0;
+        if (typeof M !== "undefined" && Array.isArray(M)) {
+          for (var i = 0; i < M.length; i++) {
+            var done = Array.isArray(S && S.mdone) && S.mdone.indexOf(M[i].lv) !== -1;
+            if (done || totalAmis >= Number(M[i].need || 0)) {
+              commissionsTotal += Number(M[i].r || 0);
+            }
+          }
+        }
+
+        var investTotal = 0;
+        if (typeof S !== "undefined" && S && Array.isArray(S.own) && typeof P !== "undefined" && Array.isArray(P)) {
+          for (var j = 0; j < P.length; j++) {
+            var qty = Number(S.own[j] || 0);
+            var price = Number((P[j] && P[j].price) || 0);
+            if (qty > 0 && price > 0) investTotal += qty * price;
+          }
+        }
+
+        var elTotal = document.getElementById("invStatTotal");
+        var elActifs = document.getElementById("invStatActifs");
+        var elComm = document.getElementById("invStatComm");
+        var elInvest = document.getElementById("invStatInvest");
+
+        if (elTotal) elTotal.textContent = totalAmis;
+        if (elActifs) elActifs.textContent = actifsCount;
+        if (elComm) elComm.textContent = commissionsTotal;
+        if (elInvest) elInvest.textContent = investTotal;
+      }
+
+      setInterval(syncInviteDashboardStats, 1000);
 
       var MS_PER_DAY = 24 * 60 * 60 * 1000;
       var CYCLE_START_KEY = "km7_cycle_start_v1";
@@ -1461,55 +1402,55 @@ setInterval(syncInviteDashboardStats, 1000);
       getCycleStart();
       syncAutoDayFromToday();
       setInterval(syncAutoDayFromToday, 60000);
+
       var VALID_GIFT_CODES = ["KM7GIFT", "KM7VIP500", "KM7GROUPE"];
 
-function useCode() {
-  var inp = document.getElementById("codeIn");
-  if (!inp) return;
-  var rawCode = inp.value.trim().toUpperCase();
+      function useCode() {
+        var inp = document.getElementById("codeIn");
+        if (!inp) return;
+        var rawCode = inp.value.trim().toUpperCase();
 
-  if (!rawCode) {
-    alert("Veuillez entrer un code cadeau.");
-    return;
-  }
+        if (!rawCode) {
+          alert("Veuillez entrer un code cadeau.");
+          return;
+        }
 
-  if (VALID_GIFT_CODES.indexOf(rawCode) === -1) {
-    alert("Code cadeau invalide. Rejoignez le groupe WhatsApp pour obtenir un code actif.");
-    return;
-  }
+        if (VALID_GIFT_CODES.indexOf(rawCode) === -1) {
+          alert("Code cadeau invalide. Rejoignez le groupe WhatsApp pour obtenir un code actif.");
+          return;
+        }
 
-  if (!Array.isArray(S.usedCodes)) {
-    S.usedCodes = [];
-  }
+        if (!Array.isArray(S.usedCodes)) {
+          S.usedCodes = [];
+        }
 
-  if (S.usedCodes.indexOf(rawCode) !== -1) {
-    alert("Vous avez déjà utilisé ce code cadeau !");
-    return;
-  }
+        if (S.usedCodes.indexOf(rawCode) !== -1) {
+          alert("Vous avez déjà utilisé ce code cadeau !");
+          return;
+        }
 
-  var bonus = 500;
-  S.bal = (Number(S.bal) || 0) + bonus;
-  S.usedCodes.push(rawCode);
+        var bonus = 500;
+        S.bal = (Number(S.bal) || 0) + bonus;
+        S.usedCodes.push(rawCode);
 
-  if (!Array.isArray(S.hist)) {
-    S.hist = [];
-  }
-  S.hist.unshift({
-    type: "Code cadeau",
-    code: rawCode,
-    amount: bonus,
-    date: new Date().toLocaleString()
-  });
+        if (!Array.isArray(S.hist)) {
+          S.hist = [];
+        }
+        S.hist.unshift({
+          type: "Code cadeau",
+          code: rawCode,
+          amount: bonus,
+          date: new Date().toLocaleString()
+        });
 
-  inp.value = "";
-  if (typeof render === "function") render();
-  if (typeof saveState === "function") saveState();
-  if (typeof syncToSupabase === "function") syncToSupabase();
-  if (typeof closeM === "function") closeM();
+        inp.value = "";
+        if (typeof render === "function") render();
+        if (typeof saveState === "function") saveState();
+        if (typeof syncToSupabase === "function") syncToSupabase();
+        if (typeof closeM === "function") closeM();
 
-  alert("Félicitations ! +500 FCFA ont été ajoutés à votre Dépôt Solde.");
-}
+        alert("Félicitations ! +500 FCFA ont été ajoutés à votre Dépôt Solde.");
+      }
     </script>
   </body>
 </html>
-
