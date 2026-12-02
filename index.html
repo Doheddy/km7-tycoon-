@@ -718,12 +718,10 @@ if (refId && typeof sb !== "undefined" && sb) {
           .then(function() {
             try {
               localStorage.setItem("km7_last_sponsored_id", String(refId));
-            } catch (e) {}
-          });
-      }
-    });
+                    } catch (e) {}
+      });
+  }
 }
-      }
 
       function loginPlayer() {
         var rawPhone = document.getElementById("auth-phone").value.trim();
