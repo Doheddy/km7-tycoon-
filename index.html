@@ -1170,22 +1170,36 @@ if (totalProduitsAchetes <= 0) {
       setInterval(syncInviteLinkBox, 1000);
       
     function getMyReferralCode() {
-  var saved = localStorage.getItem("km7_ref_code_4d");
-  if (saved && /^\d{4}$/.test(saved)) {
-    return saved;
-  }
-  var base = String(
+  var uniqueSeed = String(
     (typeof PLAYER_ID !== "undefined" && PLAYER_ID) ||
     localStorage.getItem("km7_player_id") ||
+    (typeof S !== "undefined" && S && S.phone) ||
+    localStorage.getItem("km7_phone") ||
     ""
-  );
-  var sum = 0;
-  for (var i = 0; i < base.length; i++) {
-    sum = (sum * 31 + base.charCodeAt(i)) % 9000;
+  ).trim();
+
+  var savedSeed = localStorage.getItem("km7_ref_seed_6d");
+  var savedCode = localStorage.getItem("km7_ref_code_6d");
+  if (savedCode && /^\d{6}$/.test(savedCode) && savedSeed === uniqueSeed && uniqueSeed !== "") {
+    return savedCode;
   }
-  var code4 = String(1000 + Math.abs(sum)).slice(0, 4);
-  localStorage.setItem("km7_ref_code_4d", code4);
-  return code4;
+
+  var source = uniqueSeed || ("KM7-" + Date.now() + "-" + Math.random());
+  var h1 = 5381;
+  var h2 = 52711;
+  for (var i = 0; i < source.length; i++) {
+    var ch = source.charCodeAt(i);
+    h1 = ((h1 << 5) + h1) ^ ch;
+    h2 = ((h2 << 5) + h2) + ch;
+  }
+  var combined = Math.abs((h1 >>> 0) ^ (h2 >>> 0));
+  var code6 = String(100000 + (combined % 900000));
+
+  if (uniqueSeed !== "") {
+    localStorage.setItem("km7_ref_seed_6d", uniqueSeed);
+    localStorage.setItem("km7_ref_code_6d", code6);
+  }
+  return code6;
 }
 
 function copyTextSafe(text, titre, message) {
