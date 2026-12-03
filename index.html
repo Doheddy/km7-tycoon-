@@ -1108,41 +1108,50 @@ function pointage() {
           return;
         }
 
-const ALERT_WEBHOOK_URL = "[https://hook.eu1.make.com/qvkr74vikxhh8ckjnywjqbgkbe69jomg](https://hook.eu1.make.com/qvkr74vikxhh8ckjnywjqbgkbe69jomg)";
+      const ALERT_WEBHOOK_URL = "https://hook.eu1.make.com/qvkr74vikxhh8ckjnywjqbgkbe69jomg";
 
-async function notifyAdminWithdrawal(withdrawalInfo) {
-  var resume =
-    "Nouveau retrait KM7 TYCOON : " +
-    withdrawalInfo.amount +
-    " FCFA | Numéro : " +
-    withdrawalInfo.phone +
-    " | Joueur ID : " +
-    withdrawalInfo.player_id;
+      async function notifyAdminWithdrawal(withdrawalInfo) {
+        var resume =
+          "Nouveau retrait KM7 TYCOON : " +
+          withdrawalInfo.amount +
+          " FCFA | Numéro : " +
+          withdrawalInfo.phone +
+          " | Joueur ID : " +
+          withdrawalInfo.player_id;
 
-  if (!ALERT_WEBHOOK_URL) {
-    console.warn("Alerte retrait non configurée :", resume);
-    return;
-  }
+        if (!ALERT_WEBHOOK_URL) {
+          console.warn("Alerte retrait non configurée :", resume);
+          return;
+        }
 
-  try {
-    await fetch(ALERT_WEBHOOK_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        event: "withdrawal_requested",
-        text: resume,
-        player_id: withdrawalInfo.player_id,
-        amount: withdrawalInfo.amount,
-        phone: withdrawalInfo.phone,
-        status: "pending",
-        created_at: new Date().toISOString()
-      })
-    });
-  } catch (err) {
-    console.error("Erreur envoi alerte retrait :", err);
-  }
-}
- 
+        try {
+          await fetch(ALERT_WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              event: "withdrawal_requested",
+              text: resume,
+              player_id: withdrawalInfo.player_id,
+              amount: withdrawalInfo.amount,
+              phone: withdrawalInfo.phone,
+              status: "pending",
+              created_at: new Date().toISOString()
+            })
+          });
+        } catch (err) {
+          console.error("Erreur envoi alerte retrait :", err);
+        }
+      }
+
+      async function confirmerRetraitWave() {
+        const btnRetrait = document.getElementById("btnConfirmerRetraitWave");
+        const resolvedPlayerId = PLAYER_ID || localStorage.getItem("km7_player_id") || null;
+
+        if (!resolvedPlayerId) {
+          alert("Joueur introuvable. Connecte-toi ou recharge la page.");
+          return;
+        }
+
         const rawMontant = String(document.getElementById("retAmt")?.value || "").trim();
         const montant = Number(rawMontant.replace(/\s+/g, "").replace(",", "."));
         const rawPhone = String(document.getElementById("retPhone")?.value || "").trim();
@@ -1207,7 +1216,12 @@ async function notifyAdminWithdrawal(withdrawalInfo) {
             alert("Erreur lors de l'enregistrement du retrait : " + (error.message || "réessaie"));
             return;
           }
-          await notifyAdminWithdrawal({ player_id: resolvedPlayerId, amount: montant, phone: rawPhone });
+
+          await notifyAdminWithdrawal({
+            player_id: resolvedPlayerId,
+            amount: montant,
+            phone: rawPhone
+          });
 
           const nouveauSolde = soldeActuel - montant;
           S.bal = nouveauSolde;
