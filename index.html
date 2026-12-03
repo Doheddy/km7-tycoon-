@@ -1099,15 +1099,6 @@ function pointage() {
         }
       }
 
-        async function confirmerRetraitWave() {
-        const btnRetrait = document.getElementById("btnConfirmerRetraitWave");
-        const resolvedPlayerId = PLAYER_ID || localStorage.getItem("km7_player_id") || null;
-
-        if (!resolvedPlayerId) {
-          alert("Joueur introuvable. Connecte-toi ou recharge la page.");
-          return;
-        }
-
       const ALERT_WEBHOOK_URL = "https://hook.eu1.make.com/qvkr74vikxhh8ckjnywjqbgkbe69jomg";
 
       async function notifyAdminWithdrawal(withdrawalInfo) {
@@ -1255,7 +1246,6 @@ function pointage() {
           }
         }
       }
-
       function getMyReferralCode() {
         var uniqueSeed = String(
           (typeof PLAYER_ID !== "undefined" && PLAYER_ID) ||
